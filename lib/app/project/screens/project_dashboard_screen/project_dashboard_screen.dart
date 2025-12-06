@@ -1,0 +1,797 @@
+import 'dart:math' as Math;
+
+import 'package:basic/app/project/screens/project_analytics_by_date_screen/project_analytics_by_date_screen.dart';
+import 'package:basic/app/project/screens/project_analytics_by_month_screen/project_analytics_by_month_screen.dart';
+import 'package:basic/app/project/screens/project_analytics_by_range_screen/project_analytics_by_range_screen.dart';
+import 'package:basic/app/project/screens/project_customers_screen/project_customers_screen.dart';
+import 'package:basic/app/project/screens/project_records_screen/project_records_screen.dart';
+import 'package:basic/app/project/screens/project_services_screen/project_services_screen.dart';
+import 'package:basic/app/project/screens/projects_employees_screen/projects_employees_screen.dart';
+import 'package:basic/app/project/widgets/project_drawer_widget/project_drawer_widget.dart';
+import 'package:basic/app/project/widgets/project_get_all_analytics/project_get_all_analytics.dart';
+import 'package:basic/app/project/widgets/project_get_all_analytics/project_get_all_analytics_controller.dart';
+import 'package:basic/app/themes/app_colors.dart';
+import 'package:basic/app/themes/fonts.dart';
+import 'package:basic/app/themes/loading_widget.dart';
+import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:side_sheet/side_sheet.dart';
+import '../../models/analytics_models.dart';
+import '/app/themes/borders.dart';
+import '/app/themes/edge_insets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'project_dashboard_screen_controller.dart';
+import 'project_dashboard_screen_cubit.dart';
+
+import '/app/core/widgets/base_stateless_widget.dart';
+
+class ProjectDashboardScreen
+    extends BaseStatelessWidget<ProjectDashboardScreenController,
+        ProjectDashboardScreenCubit,
+        ProjectDashboardScreenState> {
+  ProjectDashboardScreen({Key? key, super.controller, super.onStateChanged})
+      : super(key: key);
+  ProjectGetAllAnalyticsController projectGetAllAnalyticsController = ProjectGetAllAnalyticsController();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<ProjectDashboardScreenCubit>(
+      create: (context) => createCubitAndAssignToController(context),
+      child: BlocConsumer<
+          ProjectDashboardScreenCubit,
+          ProjectDashboardScreenState>(
+        listener: (context, state) {
+          if (onStateChanged != null) {
+            onStateChanged!(state);
+          }
+        },
+        builder: (context, state) {
+          initializeController(context);
+          return DefaultTabController(
+              length: 3,
+              child: Scaffold(
+                backgroundColor: AppColors.white,
+                appBar: AppBar(
+                  title: Text(
+                    'Dashboard',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey[800],
+                    ),
+                  ),
+                  elevation: 1,
+                  iconTheme: IconThemeData(color: Colors.grey[700]),
+                  bottom: PreferredSize(
+                      preferredSize: Size.fromHeight(40),
+                      child: TabBar(
+                    padding: edge_insets_0,
+                    indicatorColor: AppColors.bgPrimary,
+                    labelColor: AppColors.bgPrimary,
+                    unselectedLabelColor: AppColors.grey1,
+                    tabs: [
+                      Tab(text: "By Date"),
+                      Tab(text: "By Month"),
+                      Tab(text: "By Range"),
+                    ],
+                  )
+                  ),
+                ),
+                drawer: ProjectDrawerWidget(),
+                body: Container(
+                  child: Column(
+                    children: [
+                      Container(
+                        margin: edge_insets_t_16,
+                        // padding: edge_insets_b_8,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _buildEnhancedQuickAccessButton(
+                              context: context,
+                              icon: Icons.receipt_long,
+                              label: "Records",
+                              screen: ProjectRecordsScreen(),
+                              iconColor: Colors.blue.shade700,
+                              backgroundColor: Colors.blue.shade50,
+                            ),
+                            _buildEnhancedQuickAccessButton(
+                              context: context,
+                              icon: Icons.people_alt,
+                              label: "Customers",
+                              screen: ProjectCustomersScreen(),
+                              iconColor: Colors.green.shade700,
+                              backgroundColor: Colors.green.shade50,
+                            ),
+                            _buildEnhancedQuickAccessButton(
+                              context: context,
+                              icon: Icons.auto_awesome_outlined,
+                              label: "Services",
+                              screen: ProjectServicesScreen(),
+                              iconColor: Colors.orange.shade700,
+                              backgroundColor: Colors.orange.shade50,
+                            ),
+                            _buildEnhancedQuickAccessButton(
+                              context: context,
+                              icon: Icons.badge,
+                              label: "Employees",
+                              screen: ProjectsEmployeesScreen(),
+                              iconColor: Colors.purple.shade700,
+                              backgroundColor: Colors.purple.shade50,
+                            ),
+                          ],
+                        ),
+                      ),
+                      // TabBar(
+                      //   padding: edge_insets_0,
+                      //   indicatorColor: AppColors.bgPrimary,
+                      //   labelColor: AppColors.bgPrimary,
+                      //   unselectedLabelColor: AppColors.grey1,
+                      //   tabs: [
+                      //     Tab(text: "By Date"),
+                      //     Tab(text: "By Month"),
+                      //     Tab(text: "By Range"),
+                      //   ],
+                      // ),
+                      Expanded(
+                          child: TabBarView(
+                          children: [
+                            ProjectAnalyticsByDateScreen(),
+                            ProjectAnalyticsByMonthScreen(),
+                            ProjectAnalyticsByRangeScreen()
+                          ]
+                      ))
+
+                    ],
+                  ),
+                ),
+              )
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildEnhancedQuickAccessButton({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+    required Widget screen,
+    required Color iconColor,
+    required Color backgroundColor,
+  }) {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: IconButton(
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  padding: const EdgeInsets.all(16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
+                },
+                icon: Icon(
+                  icon,
+                  color: iconColor,
+                  size: 28,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: Fonts.fontSize12,
+                fontWeight: Fonts.f700,
+                color: Colors.grey.shade700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedKpiCard(String title, String value, IconData icon, Color color) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: color, size: 20),
+            ),
+            const Spacer(),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.grey[800],
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Container(
+      margin: edge_insets_t_16,
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: Colors.black87,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedRevenueTrendChart(List<RevenueTrend> trends) {
+    final spots = trends.map((e) {
+      final date = DateTime.tryParse(e.date ?? "") ?? DateTime.now();
+      return FlSpot(date.day.toDouble(), (e.total ?? 0).toDouble());
+    }).toList();
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SizedBox(
+          height: 200,
+          child: LineChart(
+            LineChartData(
+              gridData: FlGridData(show: true, drawVerticalLine: true),
+              borderData: FlBorderData(
+                show: true,
+                border: Border.all(color: Colors.grey[300]!),
+              ),
+              titlesData: FlTitlesData(
+                show: true,
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                leftTitles: AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+              ),
+              lineBarsData: [
+                LineChartBarData(
+                  isCurved: true,
+                  color: Colors.blue,
+                  barWidth: 3,
+                  isStrokeCapRound: true,
+                  dotData: FlDotData(show: true),
+                  belowBarData: BarAreaData(show: false),
+                  spots: spots,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedPieChart(List<PaymentBreakdown> data) {
+    final sections = data.map((e) {
+      final total = (e.total ?? 0).toDouble();
+      final colors = [Colors.blue, Colors.green, Colors.orange, Colors.purple, Colors.red];
+      final color = colors[data.indexOf(e) % colors.length];
+
+      return PieChartSectionData(
+        value: total,
+        title: '${e.type}\n₹${total.toInt()}',
+        radius: 60,
+        color: color,
+        titleStyle: const TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w500,
+          color: AppColors.white,
+        ),
+      );
+    }).toList();
+
+    final totalAmount = sections.fold(0.0, (sum, section) => sum + section.value).toInt();
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SizedBox(
+          height: 200,
+          child: Row(
+            children: [
+              // Pie Chart
+              Expanded(
+                flex: 1,
+                // width: 140,
+                child: Stack(
+                  children: [
+                    PieChart(
+                      PieChartData(
+                        sections: sections,
+                        centerSpaceRadius: 30,
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: Center(
+                        child: Text(
+                          "Total\n₹$totalAmount",
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textHeading,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Legends
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: data.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final item = entry.value;
+                      final total = (item.total ?? 0).toDouble();
+                      final colors = [Colors.blue, Colors.green, Colors.orange, Colors.purple, Colors.red];
+                      final color = colors[index % colors.length];
+
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 12,
+                              height: 12,
+                              decoration: BoxDecoration(
+                                color: color,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${item.type} - ',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textHeading,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              '₹${total.toInt()}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textHeading,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedBarChart(List<TopServices> data) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SizedBox(
+          height: 200,
+          child: BarChart(
+            BarChartData(
+              alignment: BarChartAlignment.spaceAround,
+              gridData: FlGridData(show: true),
+              borderData: FlBorderData(
+                show: true,
+                border: Border.all(color: Colors.grey[300]!),
+              ),
+              titlesData: FlTitlesData(
+                show: true,
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    getTitlesWidget: (value, meta) {
+                      final index = value.toInt();
+                      if (index < data.length) {
+                        final service = data[index];
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 4.0),
+                          child: Text(
+                            service.name?.substring(0, Math.min(8, service.name?.length ?? 0)) ?? '',
+                            style: const TextStyle(fontSize: 10),
+                          ),
+                        );
+                      }
+                      return const Text('');
+                    },
+                  ),
+                ),
+                leftTitles: AxisTitles(
+                  sideTitles: SideTitles(showTitles: true),
+                ),
+                rightTitles: AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+              ),
+              barGroups: data.asMap().entries.map((entry) {
+                final index = entry.key;
+                final e = entry.value;
+                final colors = [Colors.blue, Colors.green, Colors.orange, Colors.purple];
+                final color = colors[index % colors.length];
+
+                return BarChartGroupData(
+                  x: index,
+                  barRods: [
+                    BarChartRodData(
+                      toY: (e.bookings ?? 0).toDouble(),
+                      color: color,
+                      width: 16,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ],
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedPerformanceChart(List<EmployeePerformance> data) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: data.map((e) {
+          return Container(
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: Colors.grey[200]!,
+                  width: 1,
+                ),
+              ),
+            ),
+            child: ListTile(
+              leading: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.blue.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.person, color: Colors.blue, size: 20),
+              ),
+              title: Text(
+                e.name ?? "-",
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text("Bookings: ${e.bookings}  |  Revenue: ₹${e.revenue}"),
+              trailing: Chip(
+                label: Text(
+                  "₹${e.revenue}",
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+                backgroundColor: Colors.green.withOpacity(0.1),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedCustomerStats(CustomerStats stats) {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildStatCard(
+            "New Customers",
+            stats.newCustomers?.toString() ?? "0",
+            Icons.person_add,
+            Colors.green,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _buildStatCard(
+            "Returning",
+            stats.returningCustomers?.toString() ?? "0",
+            Icons.repeat,
+            Colors.blue,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: color, size: 20),
+            ),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                  ),
+                ),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEnhancedTopCustomersTable(List<TopCustomers> customers) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          // Header Row
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: const [
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    "Name",
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    "Contact",
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    "Total Spent",
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(),
+          // Data Rows
+          ...customers.map((c) {
+            return Container(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Name
+                  Expanded(
+                    flex: 3,
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.blue.withOpacity(0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.person, size: 16, color: Colors.blue),
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            c.name ?? '-',
+                            style: const TextStyle(fontWeight: FontWeight.w500),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Contact
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      c.contact ?? '-',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  // Total Spent
+                  Expanded(
+                    flex: 2,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Chip(
+                        label: Text(
+                          "₹${c.totalSpent ?? 0}",
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                        ),
+                        backgroundColor: Colors.green.withOpacity(0.1),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
+        ],
+      ),
+    );
+  }
+
+  @override
+  ProjectDashboardScreenCubit createCubitAndAssignToController(
+      BuildContext context) {
+    ProjectDashboardScreenCubit cubit = ProjectDashboardScreenCubit(
+        context: context);
+    controller?.cubit = cubit;
+    controller?.childContext = context;
+    return cubit;
+  }
+}

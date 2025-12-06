@@ -1,0 +1,14 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'create_user_response.g.dart';
+
+@JsonSerializable(explicitToJson: true)
+class CreateUserResponse {
+
+  factory CreateUserResponse.fromJson(Map<String, dynamic> json) =>
+      _$CreateUserResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateUserResponseToJson(this);
+
+  CreateUserResponse();
+}

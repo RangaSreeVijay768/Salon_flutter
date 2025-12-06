@@ -1,0 +1,35 @@
+import 'package:basic/app/themes/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class AppScaffold extends StatelessWidget {
+  final Widget? body;
+  final String? title;
+  final Widget? appBarTitle;
+  final Widget? bottomNavigationBar;
+  final Widget? floatingActionButton;
+  final TabBar? bottom;
+
+
+
+  AppScaffold({this.body, this.title, this.appBarTitle, this.bottomNavigationBar, this.floatingActionButton, this.bottom});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: AppBar(
+        title: appBarTitle,
+        centerTitle: true,
+        bottom: bottom,
+        actions: [
+          // PopupMenuButtonWidget(),
+          SizedBox(width: 10,)
+        ],
+      ),
+      // drawer: HomeScreenDrawerWidget(),
+      body: body,
+      floatingActionButton: floatingActionButton,
+      bottomNavigationBar: bottomNavigationBar,
+    );
+  }
+}

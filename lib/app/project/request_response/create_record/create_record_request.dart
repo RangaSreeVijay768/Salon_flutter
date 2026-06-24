@@ -12,11 +12,28 @@ class CreateRecordRequest {
   String? paymentStatus;
   String? paymentType;
   String? userId;
+  List<ProductList>? productList;
 
   factory CreateRecordRequest.fromJson(Map<String, dynamic> json) =>
       _$CreateRecordRequestFromJson(json);
 
   Map<String, dynamic> toJson() => _$CreateRecordRequestToJson(this);
 
-  CreateRecordRequest({this.amount, this.date, this.paymentType, this.paymentStatus, this.customerId, this.employeeId, this.serviceId, this.userId});
+  CreateRecordRequest({this.amount, this.date, this.paymentType, this.paymentStatus, this.customerId, this.employeeId, this.serviceId, this.userId, this.productList});
+}
+
+
+
+@JsonSerializable()
+class ProductList {
+  String? productId;
+  int? qty;
+
+  ProductList({this.productId, this.qty});
+
+    factory ProductList.fromJson(Map<String, dynamic> json) =>
+          _$ProductListFromJson(json);
+
+      Map<String, dynamic> toJson() => _$ProductListToJson(this);
+
 }

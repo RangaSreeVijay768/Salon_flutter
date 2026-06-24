@@ -1,9 +1,13 @@
+import 'package:basic/app/project/models/products_models.dart';
 import 'package:basic/app/project/models/records_models.dart';
 import 'package:basic/app/project/models/customers_models.dart';
 import 'package:basic/app/project/models/employees_models.dart';
 import 'package:basic/app/project/models/services_models.dart';
+import 'package:basic/app/project/request_response/create_record/create_record_request.dart';
 import 'package:basic/app/project/widgets/project_customers_dropdown/project_customers_dropdown.dart';
 import 'package:basic/app/project/widgets/project_employees_dropdown/project_employees_dropdown.dart';
+import 'package:basic/app/project/widgets/project_products_dropdown/project_products_dropdown.dart';
+import 'package:basic/app/project/widgets/project_products_dropdown/project_products_dropdown_cubit.dart';
 import 'package:basic/app/project/widgets/project_services_dropdown/project_services_dropdown.dart';
 import 'package:basic/app/themes/app_colors.dart';
 import 'package:basic/app/themes/fonts.dart';
@@ -34,6 +38,7 @@ class ProjectUpdateRecordPopupContent
   List<Customers> customers;
   List<Services> services;
   List<Employees> employees;
+  List<Products> products;
 
   ProjectUpdateRecordPopupContent({
     Key? key,
@@ -43,13 +48,14 @@ class ProjectUpdateRecordPopupContent
     required this.customers,
     required this.services,
     required this.employees,
+    required this.products
   }) : super(key: key);
 
   final List<ButtonSegment<String>> paymentOptions = [
-    ButtonSegment(value: "cash", label: Text("Cash")),
-    ButtonSegment(value: "card", label: Text("Card")),
-    ButtonSegment(value: "upi", label: Text("UPI")),
-    ButtonSegment(value: "pending", label: Text("Pending")),
+    ButtonSegment(value: "Cash", label: Text("Cash")),
+    ButtonSegment(value: "Card", label: Text("Card")),
+    ButtonSegment(value: "UPI", label: Text("UPI")),
+    ButtonSegment(value: "Pending", label: Text("Pending")),
   ];
 
   @override
@@ -80,6 +86,15 @@ class ProjectUpdateRecordPopupContent
           } else if (selectedDate.isAtSameMomentAs(yesterday)) {
             displayDate = "Yesterday";
           }
+
+          final bool areAllProductsAvailable =
+              record.product != null &&
+                  record.product!.isNotEmpty &&
+                  record.product!.every(
+                        (p) => products.any((prod) => prod.id == p.id),
+                  );
+          final bool hasNoProductsInRecord =
+              record.product == null || record.product!.isEmpty;
 
           TextEditingController dateController = TextEditingController(text: displayDate);
 
@@ -123,7 +138,7 @@ class ProjectUpdateRecordPopupContent
                       SizedBox(width: 10),
                       Expanded(
                         child: TextFormField(
-                          initialValue: record.amount!.toString(),
+                          initialValue: (state.amount ?? record.amount!).toString(),
                           style: TextStyle(
                               color: AppColors.bgPrimary,
                               fontWeight: Fonts.f500),
@@ -136,7 +151,7 @@ class ProjectUpdateRecordPopupContent
                             } else {
                               final parsed = double.tryParse(amount);
                               getCubit(context)
-                                  .emitState(state.copyWith(amount: parsed!));
+                                  .emitState(state.copyWith(amount: parsed));
                             }
                           },
                           decoration: InputStyles.formTemplateInput(
@@ -260,7 +275,7 @@ class ProjectUpdateRecordPopupContent
                         showSelectedIcon: false,
                         selected: <String>{
                           state.selectedPayment
-                              ?? record.paymentType!.trim().toLowerCase()
+                              ?? record.paymentType!.trim().toLowerCase().replaceFirst(record.paymentType!.trim().toLowerCase()[0], record.paymentType!.trim().toLowerCase()[0].toUpperCase())
                         },
                         onSelectionChanged: (newSelection) {
                           getCubit(context).emitState(state.copyWith(
@@ -269,6 +284,212 @@ class ProjectUpdateRecordPopupContent
                       ),
                     ],
                   ),
+                  SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: (areAllProductsAvailable || hasNoProductsInRecord)
+                            ? () {
+                          // Get IDs of products already in this record
+                          final Set<String> recordProductIds = record.product
+                              ?.where((p) => p.id != null)
+                              .map((p) => p.id!)
+                              .toSet() ??
+                              {};
+
+                          // Filter products: either in-stock OR already in record
+                          final List<Products> availableProducts = products.where((product) {
+                            final bool inStock = (product.quantity ?? 0) >= 1;
+                            final bool inRecord = recordProductIds.contains(product.id);
+                            return inStock || inRecord;
+                          }).toList();
+
+                          if (availableProducts.isEmpty) {
+                            return Center(
+                              child: Text(
+                                "No products available",
+                                style: TextStyle(
+                                  color: AppColors.grey6,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                              ),
+                            );
+                          }
+
+                          return ProjectProductsDropdown(
+                            products: availableProducts,
+                            initialIds: recordProductIds.toList(),
+                            onStateChanged: (projectProductsDropdownState) {
+                              getCubit(context).updateProductsDropdownState(projectProductsDropdownState);
+                              },
+                          );
+                        }()
+                            : TextFormField(
+                          enabled: false,
+                          decoration: InputStyles.formTemplateInput(
+                            hintText: "products",
+                          ),
+                          initialValue: record.product!
+                              .map((p) => p.name ?? "")
+                              .join(", "),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  if (state.projectProductsDropdownState?.productIds != null &&
+                      state.projectProductsDropdownState!.productIds!.isNotEmpty)
+                    Container(
+                      margin: const EdgeInsets.only(top: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Header
+                          Container(
+                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                            decoration: BoxDecoration(
+                              color: AppColors.bgPrimary01.withOpacity(0.08),
+                              borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Products",
+                                  style: TextStyle(
+                                    fontSize: Fonts.fontSize15,
+                                    fontWeight: Fonts.f600,
+                                    color: AppColors.textHeading,
+                                  ),
+                                ),
+                                Text(
+                                  "Qty",
+                                  style: TextStyle(
+                                    fontSize: Fonts.fontSize13,
+                                    fontWeight: Fonts.f500,
+                                    color: AppColors.grey6,
+                                  ),
+                                ),
+                                Text(
+                                  "Total",
+                                  style: TextStyle(
+                                    fontSize: Fonts.fontSize13,
+                                    fontWeight: Fonts.f500,
+                                    color: AppColors.grey6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          ...state.projectProductsDropdownState!.productIds!.asMap().entries.map((entry) {
+                            final index = entry.key;
+                            final id = entry.value;
+                            final product = products.firstWhere((p) => p.id == id, orElse: () => Products(quantity: 0));
+                            final recordQty = record.product?.firstWhere(
+                                  (x) => x.id == id,
+                              orElse: () => Products(quantity: 0),
+                            ).quantity ?? 0;
+                            final maxQty = (product.quantity ?? 0) + recordQty;
+                            final qty = state.productQty?[id] ?? recordQty;
+
+                            return Container(
+                              padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                              decoration: BoxDecoration(
+                                color: index.isEven ? Colors.white : AppColors.grey1.withOpacity(0.1),
+                                border: Border(
+                                  bottom: BorderSide(color: AppColors.grey3.withOpacity(0.15)),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  // Product Name and Price
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "${product.name}",
+                                        style: TextStyle(
+                                          fontSize: Fonts.fontSize14,
+                                          fontWeight: Fonts.f500,
+                                          color: AppColors.textHeading,
+                                        ),
+                                      ),
+                                      SizedBox(height: 2),
+                                      Text(
+                                        "₹${product.price?.toStringAsFixed(2) ?? "0.00"}",
+                                        style: TextStyle(
+                                          fontSize: Fonts.fontSize12,
+                                          color: AppColors.grey6,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  // Quantity Selector
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: AppColors.grey3.withOpacity(0.3)),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Row(
+                                      // mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: Icon(Icons.remove, size: 16),
+                                          color: qty.toInt() > 1 ? AppColors.bgPrimary : AppColors.grey4,
+                                          onPressed: qty.toInt() > 1
+                                              ? () {
+                                            final newQtyMap = Map<String, int>.from(state.productQty ?? {});
+                                            newQtyMap[id!] = qty.toInt() - 1;
+                                            getCubit(context).emitState(state.copyWith(productQty: newQtyMap));
+                                          }
+                                              : null,
+                                        ),
+
+                                        Text(
+                                          qty.toStringAsFixed(0),
+                                          style: TextStyle(
+                                            fontSize: Fonts.fontSize14,
+                                            fontWeight: Fonts.f600,
+                                          ),
+                                        ),
+
+                                        IconButton(
+                                          icon: Icon(Icons.add, size: 16),
+                                          color: qty.toInt() < maxQty ? AppColors.bgPrimary : AppColors.grey4,
+                                          onPressed: qty.toInt() < maxQty
+                                              ? () {
+                                            final newQtyMap = Map<String, int>.from(state.productQty ?? {});
+                                            newQtyMap[id!] = qty.toInt() + 1;
+                                            getCubit(context).emitState(state.copyWith(productQty: newQtyMap));
+                                          }
+                                              : null,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  // Total Price
+                                  Container(
+                                    child: Text(
+                                      "₹${((product.price ?? 0) * qty).toStringAsFixed(2)}",
+                                      style: TextStyle(
+                                        fontSize: Fonts.fontSize14,
+                                        fontWeight: Fonts.f600,
+                                        color: AppColors.bgPrimary,
+                                      ),
+                                      textAlign: TextAlign.right,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -277,13 +498,24 @@ class ProjectUpdateRecordPopupContent
                 (state.selectedDate == null && record.date == null) ||
                 (state.projectCustomersDropdownState?.customerId == null &&
                     record.customer == null) ||
-                (state.projectEmployeesDropdownState?.employeeId == null &&
+                (state.projectEmployeesDropdownState?.employeeIds == null &&
                     record.employee == null) ||
-                (state.projectServicesDropdownState?.serviceId == null &&
+                (state.projectServicesDropdownState?.serviceIds == null &&
                     record.service == null) ||
                 ((state.selectedPayment == null || state.selectedPayment!.isEmpty) &&
                     (record.paymentType == null ||
-                        record.paymentType!.isEmpty)))
+                        record.paymentType!.isEmpty)) ||
+                // Block if any qty exceeds effective max
+                (state.projectProductsDropdownState?.productIds?.any((id) {
+                  final product = products.firstWhere((p) => p.id == id, orElse: () => Products(quantity: 0));
+                  final recordQty = record.product?.firstWhere(
+                        (x) => x.id == id,
+                    orElse: () => Products(quantity: 0),
+                  ).quantity ?? 0;
+                  final maxQty = (product.quantity ?? 0) + recordQty;
+                  final selectedQty = state.productQty?[id] ?? recordQty;
+                  return selectedQty > maxQty;
+                }) ?? false))
                 ? null
                 : () async {
               getCubit(context).setLoadingButtonStatus(true);
@@ -302,6 +534,27 @@ class ProjectUpdateRecordPopupContent
                   paymentStatus: paymentValue.trim().toLowerCase() == "pending"
                       ? "Pending"
                       : "Paid",
+                  productList: state.projectProductsDropdownState?.productIds != null
+                      ? state.projectProductsDropdownState!.productIds!.map((id) {
+                    return ProductList(
+                      productId: id,
+                      qty: state.productQty?[id] ??
+                          record.product
+                              ?.firstWhere(
+                                (p) => p.id == id,
+                            orElse: () => Products(quantity: 1),
+                          )
+                              .quantity
+                              ?.toInt() ??
+                          1,
+                    );
+                  }).toList()
+                      : record.product!.map((p) {
+                    return ProductList(
+                      productId: p.id!,
+                      qty: p.quantity!.toInt(),
+                    );
+                  }).toList(),
                 ),
               );
 
@@ -322,9 +575,14 @@ class ProjectUpdateRecordPopupContent
   ProjectUpdateRecordPopupContentCubit
   createCubitAndAssignToController(BuildContext context) {
     ProjectUpdateRecordPopupContentCubit cubit =
-    ProjectUpdateRecordPopupContentCubit(context: context, amount: record.amount!);
+    ProjectUpdateRecordPopupContentCubit(context: context, amount: record.amount!, record: record);
     controller?.cubit = cubit;
     controller?.childContext = context;
     return cubit;
   }
 }
+
+
+
+
+

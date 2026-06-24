@@ -27,6 +27,9 @@ Records _$RecordsFromJson(Map<String, dynamic> json) => Records(
   employee: (json['employee'] as List<dynamic>?)
       ?.map((e) => Employee.fromJson(e as Map<String, dynamic>))
       .toList(),
+  product: (json['product'] as List<dynamic>?)
+      ?.map((e) => Products.fromJson(e as Map<String, dynamic>))
+      .toList(),
   date: json['date'] == null ? null : DateTime.parse(json['date'] as String),
   amount: (json['amount'] as num?)?.toDouble(),
   paymentStatus: json['paymentStatus'] as String?,
@@ -47,6 +50,7 @@ Map<String, dynamic> _$RecordsToJson(Records instance) => <String, dynamic>{
   'customer': instance.customer,
   'service': instance.service,
   'employee': instance.employee,
+  'product': instance.product,
   'date': instance.date?.toIso8601String(),
   'amount': instance.amount,
   'paymentStatus': instance.paymentStatus,

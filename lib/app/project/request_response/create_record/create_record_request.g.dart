@@ -22,6 +22,9 @@ CreateRecordRequest _$CreateRecordRequestFromJson(Map<String, dynamic> json) =>
           ?.map((e) => e as String?)
           .toList(),
       userId: json['userId'] as String?,
+      productList: (json['productList'] as List<dynamic>?)
+          ?.map((e) => ProductList.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$CreateRecordRequestToJson(
@@ -35,4 +38,13 @@ Map<String, dynamic> _$CreateRecordRequestToJson(
   'paymentStatus': instance.paymentStatus,
   'paymentType': instance.paymentType,
   'userId': instance.userId,
+  'productList': instance.productList?.map((e) => e.toJson()).toList(),
 };
+
+ProductList _$ProductListFromJson(Map<String, dynamic> json) => ProductList(
+  productId: json['productId'] as String?,
+  qty: (json['qty'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$ProductListToJson(ProductList instance) =>
+    <String, dynamic>{'productId': instance.productId, 'qty': instance.qty};

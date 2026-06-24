@@ -54,8 +54,10 @@ class ProjectUpdateCustomerPopupContent
               }
 
               getCubit(context).emitState(state.copyWith(
-                customerName: customer.name,
-                mobileNumber: mobileNumber,
+                  customerName: customer.name,
+                  mobileNumber: mobileNumber,
+                  birthDate: customer.birthDate,
+                  anniversaryDate: customer.anniversaryDate
               ));
             });
           }
@@ -237,6 +239,140 @@ class ProjectUpdateCustomerPopupContent
                     ),
                   ),
 
+                  // Birth Date (Optional)
+                  Container(
+                    margin: edge_insets_b_16,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Birth Date (Optional)',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey.shade700,
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        InkWell(
+                          onTap: () async {
+                            final picked = await showDatePicker(
+                              context: context,
+                              initialDate: state.birthDate ?? DateTime.now(),
+                              firstDate: DateTime(1900),
+                              lastDate: DateTime.now(),
+                            );
+                            if (picked != null) {
+                              getCubit(context).emitState(state.copyWith(birthDate: picked));
+                            }
+                          },
+                          child: InputDecorator(
+                            decoration: InputDecoration(
+                              hintText: 'Select birth date',
+                              border: OutlineInputBorder(
+                                borderRadius: borderRadius.br_8,
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: borderRadius.br_8,
+                                borderSide: BorderSide(color: Colors.green.shade500),
+                              ),
+                              contentPadding: edge_insets_12,
+                              suffixIcon: Icon(
+                                Icons.calendar_today,
+                                color: Colors.grey.shade600,
+                                size: 20,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  state.birthDate != null
+                                      ? state.birthDate!.toLocal().toString().split(' ')[0]
+                                      : 'Select birth date',
+                                  style: TextStyle(
+                                    color: state.birthDate != null
+                                        ? Colors.black
+                                        : Colors.grey.shade500,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Anniversary Date (Optional)
+                  Container(
+                    margin: edge_insets_b_16,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Anniversary Date (Optional)',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey.shade700,
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        InkWell(
+                          onTap: () async {
+                            final picked = await showDatePicker(
+                              context: context,
+                              initialDate: state.anniversaryDate ?? DateTime.now(),
+                              firstDate: DateTime(1900),
+                              lastDate: DateTime.now(),
+                            );
+                            if (picked != null) {
+                              getCubit(context)
+                                  .emitState(state.copyWith(anniversaryDate: picked));
+                            }
+                          },
+                          child: InputDecorator(
+                            decoration: InputDecoration(
+                              hintText: 'Select anniversary date',
+                              border: OutlineInputBorder(
+                                borderRadius: borderRadius.br_8,
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: borderRadius.br_8,
+                                borderSide: BorderSide(color: Colors.green.shade500),
+                              ),
+                              contentPadding: edge_insets_12,
+                              suffixIcon: Icon(
+                                Icons.calendar_today,
+                                color: Colors.grey.shade600,
+                                size: 20,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  state.anniversaryDate != null
+                                      ? state.anniversaryDate!.toLocal().toString().split(' ')[0]
+                                      : 'Select anniversary date',
+                                  style: TextStyle(
+                                    color: state.anniversaryDate != null
+                                        ? Colors.black
+                                        : Colors.grey.shade500,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -249,9 +385,11 @@ class ProjectUpdateCustomerPopupContent
               await getCubit(context).setLoadingButtonStatus(true);
               await getCubit(context).updateCustomer(
                 getCubit(context).createRequestData(
-                  customerId: customer.id!,
-                  name: state.customerName!,
-                  contact: state.mobileNumber != null ? "91${state.mobileNumber}" : "",
+                    customerId: customer.id!,
+                    name: state.customerName!,
+                    contact: state.mobileNumber != null ? "91${state.mobileNumber}" : "",
+                    birthDate: state.birthDate,
+                    anniversaryDate: state.anniversaryDate
                 ),
               );
               await closePopup(context, PopupData(status: BooleanStatus.success));

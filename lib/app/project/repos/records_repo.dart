@@ -6,6 +6,8 @@ import 'package:basic/app/project/request_response/delete_record/delete_record_r
 import 'package:basic/app/project/request_response/delete_record/delete_record_response.dart';
 import 'package:basic/app/project/request_response/get_all_analytics/get_all_analytics_request.dart';
 import 'package:basic/app/project/request_response/get_all_analytics/get_all_analytics_response.dart';
+import 'package:basic/app/project/request_response/get_all_previous_pending_records/get_all_previous_pending_records_request.dart';
+import 'package:basic/app/project/request_response/get_all_previous_pending_records/get_all_previous_pending_records_response.dart';
 import 'package:basic/app/project/request_response/get_all_records/get_all_records_request.dart';
 import 'package:basic/app/project/request_response/get_all_records/get_all_records_response.dart';
 import 'package:basic/app/project/request_response/get_filtered_records/get_filtered_records_request.dart';
@@ -35,6 +37,9 @@ abstract class RecordsRestClient {
 
   @GET("/records/getFilteredRecords")
   Future<GetFilteredRecordsResponse> getFilteredRecords(@Body() GetFilteredRecordsRequest request);
+
+  @GET("/records/getAllPreviousPendingRecords")
+  Future<GetAllPreviousPendingRecordsResponse> getAllPreviousPendingRecords(@Body() GetAllPreviousPendingRecordsRequest request);
 
   @GET("/analytics/overview")
   Future<GetAllAnalyticsResponse> getAllAnalytics(@Body() GetAllAnalyticsRequest request, @Query('startDate') String startDate, @Query('endDate') String endDate);
@@ -70,6 +75,10 @@ class RecordsRepo extends RestService {
 
   Future<GetFilteredRecordsResponse> getFilteredRecords(GetFilteredRecordsRequest request) {
     return recordsRestClient.getFilteredRecords(request);
+  }
+
+  Future<GetAllPreviousPendingRecordsResponse> getAllPreviousPendingRecords(GetAllPreviousPendingRecordsRequest request) {
+    return recordsRestClient.getAllPreviousPendingRecords(request);
   }
 
   Future<GetAllAnalyticsResponse> getAllAnalytics(GetAllAnalyticsRequest request) {

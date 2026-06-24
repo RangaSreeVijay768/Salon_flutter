@@ -79,7 +79,7 @@ class ProjectsEmployeesScreen
               actions: [
               ],
             ),
-            body: Column(
+            body: SafeArea(child: Column(
               children: [
                 // Search and Refresh Section
                 Container(
@@ -136,244 +136,244 @@ class ProjectsEmployeesScreen
                 ),
                 Expanded(
                     child: Container(
-                  padding: edge_insets_16,
-                  child: Column(
-                    children: [
-                      ProjectGetAllEmployees(
-                        controller: projectGetAllEmployeesController,
-                        onStateChanged: (projectGetAllEmployeesState){
-                          getCubit(context).emitState(state.copyWith(projectGetAllEmployeesState: projectGetAllEmployeesState));
-                        },
-                      ),
+                      padding: edge_insets_16,
+                      child: Column(
+                        children: [
+                          ProjectGetAllEmployees(
+                            controller: projectGetAllEmployeesController,
+                            onStateChanged: (projectGetAllEmployeesState){
+                              getCubit(context).emitState(state.copyWith(projectGetAllEmployeesState: projectGetAllEmployeesState));
+                            },
+                          ),
 
-                      state.projectGetAllEmployeesState?.getAllEmployeesResponse != null
-                          ? state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!.isNotEmpty
-                          ? Expanded(
-                          child: Container(
-                            child: Column(
-                              children: [
-                                // Header Stats
-                                Container(
-                                  width: double.infinity,
-                                  padding: edge_insets_20,
-                                  margin: edge_insets_b_16,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.white,
-                                    borderRadius: borderRadius.br_12,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: AppColors.grey1.withOpacity(0.1),
-                                        blurRadius: 8,
-                                        offset: Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Team Members",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              color: AppColors.grey1,
-                                            ),
-                                          ),
-                                          Text(
-                                            state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!.length.toString(),
-                                            style: TextStyle(
-                                              fontSize: 28,
-                                              fontWeight: FontWeight.w700,
-                                              color: AppColors.bgPrimary,
-                                            ),
-                                          ),
-                                          SizedBox(height: 4),
-                                          Text(
-                                            "Active staff",
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              color: AppColors.grey1.withOpacity(0.7),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Container(
-                                        padding: edge_insets_12,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.bgPrimary.withOpacity(0.1),
-                                          borderRadius: borderRadius.br_8,
-                                        ),
-                                        child: Icon(
-                                          Icons.people_alt,
-                                          color: AppColors.bgPrimary,
-                                          size: 32,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                // Staff List
-                                Expanded(child: ListView.builder(
-                                  itemCount: state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!
-                                      .where((employee) => state.searchText == null ||
-                                      state.searchText!.isEmpty ||
-                                      employee.name!.toLowerCase().contains(state.searchText!.toLowerCase()))
-                                      .length,
-                                  itemBuilder: (context, index) {
-                                    final filteredEmployees = state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!
-                                        .where((employee) => state.searchText == null ||
-                                        state.searchText!.isEmpty ||
-                                        employee.name!.toLowerCase().contains(state.searchText!.toLowerCase()))
-                                        .toList();
-                                    final employee = filteredEmployees[index];
-                                    return Container(
+                          state.projectGetAllEmployeesState?.getAllEmployeesResponse != null
+                              ? state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!.isNotEmpty
+                              ? Expanded(
+                              child: Container(
+                                child: Column(
+                                  children: [
+                                    // Header Stats
+                                    Container(
+                                      width: double.infinity,
+                                      padding: edge_insets_20,
                                       margin: edge_insets_b_16,
                                       decoration: BoxDecoration(
                                         color: AppColors.white,
                                         borderRadius: borderRadius.br_12,
                                         boxShadow: [
                                           BoxShadow(
-                                            color: AppColors.grey1.withOpacity(0.05),
-                                            blurRadius: 4,
-                                            offset: Offset(0, 1),
+                                            color: AppColors.grey1.withOpacity(0.1),
+                                            blurRadius: 8,
+                                            offset: Offset(0, 2),
                                           ),
                                         ],
                                       ),
-                                      child: Material(
-                                        color: Colors.transparent,
-                                        child: InkWell(
-                                          borderRadius: borderRadius.br_12,
-                                          onTap: () {
-                                            // Navigate to employee details
-                                          },
-                                          child: Padding(
-                                            padding: edge_insets_16,
-                                            child: Row(
-                                              children: [
-                                                // Avatar
-                                                Container(
-                                                  width: 50,
-                                                  height: 50,
-                                                  decoration: BoxDecoration(
-                                                    color: _getEmployeeColor(index),
-                                                    borderRadius: borderRadius.br_20,
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      _getInitials(employee.name ?? "Staff"),
-                                                      style: TextStyle(
-                                                        color: AppColors.white,
-                                                        fontWeight: FontWeight.w600,
-                                                        fontSize: 16,
-                                                      ),
-                                                    ),
-                                                  ),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                "Team Members",
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  color: AppColors.grey1,
                                                 ),
-
-                                                SizedBox(width: 16),
-
-                                                // Employee Info
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        employee.name ?? "Unnamed Staff",
-                                                        style: TextStyle(
-                                                          fontSize: 16,
-                                                          fontWeight: FontWeight.w600,
-                                                          color: AppColors.bgPrimary,
-                                                        ),
-                                                      ),
-                                                      SizedBox(height: 4),
-                                                      Text(
-                                                        employee.role!,
-                                                        style: TextStyle(
-                                                          fontSize: 14,
-                                                          color: AppColors.grey1,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
+                                              ),
+                                              Text(
+                                                state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!.length.toString(),
+                                                style: TextStyle(
+                                                  fontSize: 28,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: AppColors.bgPrimary,
                                                 ),
-
-                                                // Status Indicator
-                                                if(AuthenticationUtils.loggedUser!.user!.role != 0 || AuthenticationUtils.loggedUser!.user!.id == employee.createdBy!.id)
-                                                  Column(
-                                                    children: [
-                                                      ProjectUpdateEmployeePopup(
-                                                        employee: employee,
-                                                        onPopupClosed: (popupData) async {
-                                                          if(popupData.status == BooleanStatus.success){
-                                                            await fetchRecords(context);
-                                                          }
-                                                        },
-                                                      ),
-                                                      SizedBox(height: 4),
-
-                                                      // Delete IconButton
-                                                      ProjectDeleteEmployeePopup(
-                                                        employee: employee,
-                                                        onPopupClosed: (popupData) async{
-                                                          if(popupData.status == BooleanStatus.success){
-                                                            await fetchRecords(context);
-                                                          }
-                                                        },
-                                                      ),
-                                                    ],
-                                                  ),
-                                              ],
+                                              ),
+                                              SizedBox(height: 4),
+                                              Text(
+                                                "Active staff",
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: AppColors.grey1.withOpacity(0.7),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Container(
+                                            padding: edge_insets_12,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.bgPrimary.withOpacity(0.1),
+                                              borderRadius: borderRadius.br_8,
+                                            ),
+                                            child: Icon(
+                                              Icons.people_alt,
+                                              color: AppColors.bgPrimary,
+                                              size: 32,
                                             ),
                                           ),
-                                        ),
+                                        ],
                                       ),
-                                    );
-                                  },
-                                )),
+                                    ),
+                                    // Staff List
+                                    Expanded(child: ListView.builder(
+                                      itemCount: state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!
+                                          .where((employee) => state.searchText == null ||
+                                          state.searchText!.isEmpty ||
+                                          employee.name!.toLowerCase().contains(state.searchText!.toLowerCase()))
+                                          .length,
+                                      itemBuilder: (context, index) {
+                                        final filteredEmployees = state.projectGetAllEmployeesState!.getAllEmployeesResponse!.employees!
+                                            .where((employee) => state.searchText == null ||
+                                            state.searchText!.isEmpty ||
+                                            employee.name!.toLowerCase().contains(state.searchText!.toLowerCase()))
+                                            .toList();
+                                        final employee = filteredEmployees[index];
+                                        return Container(
+                                          margin: edge_insets_b_16,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.white,
+                                            borderRadius: borderRadius.br_12,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: AppColors.grey1.withOpacity(0.05),
+                                                blurRadius: 4,
+                                                offset: Offset(0, 1),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Material(
+                                            color: Colors.transparent,
+                                            child: InkWell(
+                                              borderRadius: borderRadius.br_12,
+                                              onTap: () {
+                                                // Navigate to employee details
+                                              },
+                                              child: Padding(
+                                                padding: edge_insets_16,
+                                                child: Row(
+                                                  children: [
+                                                    // Avatar
+                                                    Container(
+                                                      width: 50,
+                                                      height: 50,
+                                                      decoration: BoxDecoration(
+                                                        color: _getEmployeeColor(index),
+                                                        borderRadius: borderRadius.br_20,
+                                                      ),
+                                                      child: Center(
+                                                        child: Text(
+                                                          _getInitials(employee.name ?? "Staff"),
+                                                          style: TextStyle(
+                                                            color: AppColors.white,
+                                                            fontWeight: FontWeight.w600,
+                                                            fontSize: 16,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+
+                                                    SizedBox(width: 16),
+
+                                                    // Employee Info
+                                                    Expanded(
+                                                      child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Text(
+                                                            employee.name ?? "Unnamed Staff",
+                                                            style: TextStyle(
+                                                              fontSize: 16,
+                                                              fontWeight: FontWeight.w600,
+                                                              color: AppColors.bgPrimary,
+                                                            ),
+                                                          ),
+                                                          SizedBox(height: 4),
+                                                          Text(
+                                                            employee.role!,
+                                                            style: TextStyle(
+                                                              fontSize: 14,
+                                                              color: AppColors.grey1,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+
+                                                    // Status Indicator
+                                                    if(AuthenticationUtils.loggedUser!.user!.role != 0 || AuthenticationUtils.loggedUser!.user!.id == employee.createdBy!.id)
+                                                      Column(
+                                                        children: [
+                                                          ProjectUpdateEmployeePopup(
+                                                            employee: employee,
+                                                            onPopupClosed: (popupData) async {
+                                                              if(popupData.status == BooleanStatus.success){
+                                                                await fetchRecords(context);
+                                                              }
+                                                            },
+                                                          ),
+                                                          SizedBox(height: 4),
+
+                                                          // Delete IconButton
+                                                          ProjectDeleteEmployeePopup(
+                                                            employee: employee,
+                                                            onPopupClosed: (popupData) async{
+                                                              if(popupData.status == BooleanStatus.success){
+                                                                await fetchRecords(context);
+                                                              }
+                                                            },
+                                                          ),
+                                                        ],
+                                                      ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    )),
+                                  ],
+                                ),
+                              )
+                          )
+                              : Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.people_outline,
+                                  size: 64,
+                                  color: AppColors.grey1.withOpacity(0.5),
+                                ),
+                                SizedBox(height: 16),
+                                Text(
+                                  "No staff members",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: AppColors.grey1,
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "Add your salon team members to get started",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: AppColors.grey1.withOpacity(0.7),
+                                  ),
+                                ),
                               ],
                             ),
                           )
-                      )
-                          : Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.people_outline,
-                              size: 64,
-                              color: AppColors.grey1.withOpacity(0.5),
-                            ),
-                            SizedBox(height: 16),
-                            Text(
-                              "No staff members",
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: AppColors.grey1,
-                              ),
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              "Add your salon team members to get started",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: AppColors.grey1.withOpacity(0.7),
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                          : Center(
-                        child: LoadingWidget.loadingWidget(context),
+                              : Center(
+                            child: LoadingWidget.loadingWidget(context),
+                          ),
+                          // Bottom spacing
+                        ],
                       ),
-                      // Bottom spacing
-                    ],
-                  ),
-                ))
+                    ))
               ],
-            ),
+            )),
             floatingActionButton: state.projectGetAllEmployeesState?.getAllEmployeesResponse != null
                 ? Container(
               margin: edge_insets_b_50,

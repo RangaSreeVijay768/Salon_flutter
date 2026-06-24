@@ -1,3 +1,4 @@
+import 'package:basic/app/project/models/products_models.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'records_models.g.dart';
@@ -21,6 +22,7 @@ class Records {
   Customer? customer;
   List<Service>? service;
   List<Employee>? employee;
+  List<Products>? product;
   DateTime? date;
   double? amount;
   String? paymentStatus;
@@ -34,6 +36,7 @@ class Records {
       {this.customer,
         this.service,
         this.employee,
+        this.product,
         this.date,
         this.amount,
         this.paymentStatus,

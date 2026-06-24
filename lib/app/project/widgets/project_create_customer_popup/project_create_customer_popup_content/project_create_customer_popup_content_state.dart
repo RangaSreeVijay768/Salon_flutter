@@ -7,6 +7,8 @@ abstract class ProjectCreateCustomerPopupContentState
     bool? loadingButton,
     String? customerName,
     String? mobileNumber,
+    DateTime? birthDate,
+    DateTime? anniversaryDate,
     CreateCustomerResponse? createCustomerResponse,
     @Default(BooleanStatus.initial) BooleanStatus createCustomerStatus,
   }) = _Initial;

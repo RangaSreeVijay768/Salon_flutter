@@ -17,12 +17,14 @@ class BaseDropdownWidget<T> extends StatelessWidget {
   String Function(T) itemAsString;
   T? selectedItem;
   T? initialItem;
+  bool Function(T item, String filter)? filterFn;
 
   BaseDropdownWidget({
     super.key,
     this.selectedItem,
     this.showSearchBox,
     this.showLabelText,
+    this.filterFn,
     required this.items,
     required this.hintText,
     required this.width,
@@ -35,6 +37,7 @@ class BaseDropdownWidget<T> extends StatelessWidget {
     return DropdownSearch<T>(
       items: (filter, infiniteScrollProps) => items,
       selectedItem: selectedItem,
+      filterFn: filterFn,
       decoratorProps: DropDownDecoratorProps(
         decoration: showLabelText == true ? InputStyles.formTemplateInput(hintText: hintText).copyWith(
           labelText: hintText

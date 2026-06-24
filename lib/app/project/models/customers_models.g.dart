@@ -23,6 +23,12 @@ Map<String, dynamic> _$CustomersModelsToJson(CustomersModels instance) =>
 Customers _$CustomersFromJson(Map<String, dynamic> json) => Customers(
   name: json['name'] as String?,
   contact: json['contact'] as String?,
+  birthDate: json['birthDate'] == null
+      ? null
+      : DateTime.parse(json['birthDate'] as String),
+  anniversaryDate: json['anniversaryDate'] == null
+      ? null
+      : DateTime.parse(json['anniversaryDate'] as String),
   createdAt: json['createdAt'] as String?,
   updatedAt: json['updatedAt'] as String?,
   createdBy: json['createdBy'] == null
@@ -34,6 +40,8 @@ Customers _$CustomersFromJson(Map<String, dynamic> json) => Customers(
 Map<String, dynamic> _$CustomersToJson(Customers instance) => <String, dynamic>{
   'name': instance.name,
   'contact': instance.contact,
+  'birthDate': instance.birthDate?.toIso8601String(),
+  'anniversaryDate': instance.anniversaryDate?.toIso8601String(),
   'createdAt': instance.createdAt,
   'updatedAt': instance.updatedAt,
   'createdBy': instance.createdBy,

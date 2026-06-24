@@ -8,6 +8,7 @@ import 'package:basic/app/project/widgets/project_employees_dropdown/project_emp
 import 'package:basic/app/project/widgets/project_get_all_customers/project_get_all_customers_cubit.dart';
 import 'package:basic/app/project/widgets/project_get_all_employees/project_get_all_employees_cubit.dart';
 import 'package:basic/app/project/widgets/project_get_all_services/project_get_all_services_cubit.dart';
+import 'package:basic/app/project/widgets/project_products_dropdown/project_products_dropdown_cubit.dart';
 import 'package:basic/app/project/widgets/project_services_dropdown/project_services_dropdown.dart';
 import 'package:basic/app/project/widgets/project_services_dropdown/project_services_dropdown_cubit.dart';
 import 'package:bloc/bloc.dart';
@@ -40,7 +41,8 @@ class ProjectCreateRecordPopupContentCubit
       required DateTime date,
       required double amount,
       required String paymentStatus,
-      required String paymentType
+      required String paymentType,
+      required List<ProductList> productList
       }) {
         final request = CreateRecordRequest(
           customerId: customerId,
@@ -50,7 +52,8 @@ class ProjectCreateRecordPopupContentCubit
           amount: amount,
           paymentStatus: paymentStatus,
           paymentType: paymentType,
-          userId: AuthenticationUtils.loggedUser!.user!.id
+          userId: AuthenticationUtils.loggedUser!.user!.id,
+          productList: productList
         );
         return request;
       }

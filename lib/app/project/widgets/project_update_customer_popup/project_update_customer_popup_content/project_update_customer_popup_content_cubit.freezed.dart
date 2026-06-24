@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProjectUpdateCustomerPopupContentState {
 
- bool? get loadingButton; String? get customerName; String? get mobileNumber; UpdateCustomerResponse? get updateCustomerResponse; BooleanStatus get updateCustomerStatus;
+ bool? get loadingButton; String? get customerName; String? get mobileNumber; DateTime? get birthDate; DateTime? get anniversaryDate; UpdateCustomerResponse? get updateCustomerResponse; BooleanStatus get updateCustomerStatus;
 /// Create a copy of ProjectUpdateCustomerPopupContentState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ProjectUpdateCustomerPopupContentStateCopyWith<ProjectUpdateCustomerPopupConten
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectUpdateCustomerPopupContentState&&(identical(other.loadingButton, loadingButton) || other.loadingButton == loadingButton)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.mobileNumber, mobileNumber) || other.mobileNumber == mobileNumber)&&(identical(other.updateCustomerResponse, updateCustomerResponse) || other.updateCustomerResponse == updateCustomerResponse)&&(identical(other.updateCustomerStatus, updateCustomerStatus) || other.updateCustomerStatus == updateCustomerStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectUpdateCustomerPopupContentState&&(identical(other.loadingButton, loadingButton) || other.loadingButton == loadingButton)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.mobileNumber, mobileNumber) || other.mobileNumber == mobileNumber)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.anniversaryDate, anniversaryDate) || other.anniversaryDate == anniversaryDate)&&(identical(other.updateCustomerResponse, updateCustomerResponse) || other.updateCustomerResponse == updateCustomerResponse)&&(identical(other.updateCustomerStatus, updateCustomerStatus) || other.updateCustomerStatus == updateCustomerStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loadingButton,customerName,mobileNumber,updateCustomerResponse,updateCustomerStatus);
+int get hashCode => Object.hash(runtimeType,loadingButton,customerName,mobileNumber,birthDate,anniversaryDate,updateCustomerResponse,updateCustomerStatus);
 
 @override
 String toString() {
-  return 'ProjectUpdateCustomerPopupContentState(loadingButton: $loadingButton, customerName: $customerName, mobileNumber: $mobileNumber, updateCustomerResponse: $updateCustomerResponse, updateCustomerStatus: $updateCustomerStatus)';
+  return 'ProjectUpdateCustomerPopupContentState(loadingButton: $loadingButton, customerName: $customerName, mobileNumber: $mobileNumber, birthDate: $birthDate, anniversaryDate: $anniversaryDate, updateCustomerResponse: $updateCustomerResponse, updateCustomerStatus: $updateCustomerStatus)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ProjectUpdateCustomerPopupContentStateCopyWith<$Res>  {
   factory $ProjectUpdateCustomerPopupContentStateCopyWith(ProjectUpdateCustomerPopupContentState value, $Res Function(ProjectUpdateCustomerPopupContentState) _then) = _$ProjectUpdateCustomerPopupContentStateCopyWithImpl;
 @useResult
 $Res call({
- bool? loadingButton, String? customerName, String? mobileNumber, UpdateCustomerResponse? updateCustomerResponse, BooleanStatus updateCustomerStatus
+ bool? loadingButton, String? customerName, String? mobileNumber, DateTime? birthDate, DateTime? anniversaryDate, UpdateCustomerResponse? updateCustomerResponse, BooleanStatus updateCustomerStatus
 });
 
 
@@ -62,12 +62,14 @@ class _$ProjectUpdateCustomerPopupContentStateCopyWithImpl<$Res>
 
 /// Create a copy of ProjectUpdateCustomerPopupContentState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadingButton = freezed,Object? customerName = freezed,Object? mobileNumber = freezed,Object? updateCustomerResponse = freezed,Object? updateCustomerStatus = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadingButton = freezed,Object? customerName = freezed,Object? mobileNumber = freezed,Object? birthDate = freezed,Object? anniversaryDate = freezed,Object? updateCustomerResponse = freezed,Object? updateCustomerStatus = null,}) {
   return _then(_self.copyWith(
 loadingButton: freezed == loadingButton ? _self.loadingButton : loadingButton // ignore: cast_nullable_to_non_nullable
 as bool?,customerName: freezed == customerName ? _self.customerName : customerName // ignore: cast_nullable_to_non_nullable
 as String?,mobileNumber: freezed == mobileNumber ? _self.mobileNumber : mobileNumber // ignore: cast_nullable_to_non_nullable
-as String?,updateCustomerResponse: freezed == updateCustomerResponse ? _self.updateCustomerResponse : updateCustomerResponse // ignore: cast_nullable_to_non_nullable
+as String?,birthDate: freezed == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,anniversaryDate: freezed == anniversaryDate ? _self.anniversaryDate : anniversaryDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,updateCustomerResponse: freezed == updateCustomerResponse ? _self.updateCustomerResponse : updateCustomerResponse // ignore: cast_nullable_to_non_nullable
 as UpdateCustomerResponse?,updateCustomerStatus: null == updateCustomerStatus ? _self.updateCustomerStatus : updateCustomerStatus // ignore: cast_nullable_to_non_nullable
 as BooleanStatus,
   ));
@@ -154,10 +156,10 @@ return initial(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool? loadingButton,  String? customerName,  String? mobileNumber,  UpdateCustomerResponse? updateCustomerResponse,  BooleanStatus updateCustomerStatus)?  initial,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool? loadingButton,  String? customerName,  String? mobileNumber,  DateTime? birthDate,  DateTime? anniversaryDate,  UpdateCustomerResponse? updateCustomerResponse,  BooleanStatus updateCustomerStatus)?  initial,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.updateCustomerResponse,_that.updateCustomerStatus);case _:
+return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.birthDate,_that.anniversaryDate,_that.updateCustomerResponse,_that.updateCustomerStatus);case _:
   return orElse();
 
 }
@@ -175,10 +177,10 @@ return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.u
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool? loadingButton,  String? customerName,  String? mobileNumber,  UpdateCustomerResponse? updateCustomerResponse,  BooleanStatus updateCustomerStatus)  initial,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool? loadingButton,  String? customerName,  String? mobileNumber,  DateTime? birthDate,  DateTime? anniversaryDate,  UpdateCustomerResponse? updateCustomerResponse,  BooleanStatus updateCustomerStatus)  initial,}) {final _that = this;
 switch (_that) {
 case _Initial():
-return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.updateCustomerResponse,_that.updateCustomerStatus);case _:
+return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.birthDate,_that.anniversaryDate,_that.updateCustomerResponse,_that.updateCustomerStatus);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +197,10 @@ return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.u
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool? loadingButton,  String? customerName,  String? mobileNumber,  UpdateCustomerResponse? updateCustomerResponse,  BooleanStatus updateCustomerStatus)?  initial,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool? loadingButton,  String? customerName,  String? mobileNumber,  DateTime? birthDate,  DateTime? anniversaryDate,  UpdateCustomerResponse? updateCustomerResponse,  BooleanStatus updateCustomerStatus)?  initial,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.updateCustomerResponse,_that.updateCustomerStatus);case _:
+return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.birthDate,_that.anniversaryDate,_that.updateCustomerResponse,_that.updateCustomerStatus);case _:
   return null;
 
 }
@@ -210,12 +212,14 @@ return initial(_that.loadingButton,_that.customerName,_that.mobileNumber,_that.u
 
 
 class _Initial implements ProjectUpdateCustomerPopupContentState {
-  const _Initial({this.loadingButton, this.customerName, this.mobileNumber, this.updateCustomerResponse, this.updateCustomerStatus = BooleanStatus.initial});
+  const _Initial({this.loadingButton, this.customerName, this.mobileNumber, this.birthDate, this.anniversaryDate, this.updateCustomerResponse, this.updateCustomerStatus = BooleanStatus.initial});
   
 
 @override final  bool? loadingButton;
 @override final  String? customerName;
 @override final  String? mobileNumber;
+@override final  DateTime? birthDate;
+@override final  DateTime? anniversaryDate;
 @override final  UpdateCustomerResponse? updateCustomerResponse;
 @override@JsonKey() final  BooleanStatus updateCustomerStatus;
 
@@ -229,16 +233,16 @@ _$InitialCopyWith<_Initial> get copyWith => __$InitialCopyWithImpl<_Initial>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.loadingButton, loadingButton) || other.loadingButton == loadingButton)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.mobileNumber, mobileNumber) || other.mobileNumber == mobileNumber)&&(identical(other.updateCustomerResponse, updateCustomerResponse) || other.updateCustomerResponse == updateCustomerResponse)&&(identical(other.updateCustomerStatus, updateCustomerStatus) || other.updateCustomerStatus == updateCustomerStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.loadingButton, loadingButton) || other.loadingButton == loadingButton)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.mobileNumber, mobileNumber) || other.mobileNumber == mobileNumber)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.anniversaryDate, anniversaryDate) || other.anniversaryDate == anniversaryDate)&&(identical(other.updateCustomerResponse, updateCustomerResponse) || other.updateCustomerResponse == updateCustomerResponse)&&(identical(other.updateCustomerStatus, updateCustomerStatus) || other.updateCustomerStatus == updateCustomerStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loadingButton,customerName,mobileNumber,updateCustomerResponse,updateCustomerStatus);
+int get hashCode => Object.hash(runtimeType,loadingButton,customerName,mobileNumber,birthDate,anniversaryDate,updateCustomerResponse,updateCustomerStatus);
 
 @override
 String toString() {
-  return 'ProjectUpdateCustomerPopupContentState.initial(loadingButton: $loadingButton, customerName: $customerName, mobileNumber: $mobileNumber, updateCustomerResponse: $updateCustomerResponse, updateCustomerStatus: $updateCustomerStatus)';
+  return 'ProjectUpdateCustomerPopupContentState.initial(loadingButton: $loadingButton, customerName: $customerName, mobileNumber: $mobileNumber, birthDate: $birthDate, anniversaryDate: $anniversaryDate, updateCustomerResponse: $updateCustomerResponse, updateCustomerStatus: $updateCustomerStatus)';
 }
 
 
@@ -249,7 +253,7 @@ abstract mixin class _$InitialCopyWith<$Res> implements $ProjectUpdateCustomerPo
   factory _$InitialCopyWith(_Initial value, $Res Function(_Initial) _then) = __$InitialCopyWithImpl;
 @override @useResult
 $Res call({
- bool? loadingButton, String? customerName, String? mobileNumber, UpdateCustomerResponse? updateCustomerResponse, BooleanStatus updateCustomerStatus
+ bool? loadingButton, String? customerName, String? mobileNumber, DateTime? birthDate, DateTime? anniversaryDate, UpdateCustomerResponse? updateCustomerResponse, BooleanStatus updateCustomerStatus
 });
 
 
@@ -266,12 +270,14 @@ class __$InitialCopyWithImpl<$Res>
 
 /// Create a copy of ProjectUpdateCustomerPopupContentState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadingButton = freezed,Object? customerName = freezed,Object? mobileNumber = freezed,Object? updateCustomerResponse = freezed,Object? updateCustomerStatus = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadingButton = freezed,Object? customerName = freezed,Object? mobileNumber = freezed,Object? birthDate = freezed,Object? anniversaryDate = freezed,Object? updateCustomerResponse = freezed,Object? updateCustomerStatus = null,}) {
   return _then(_Initial(
 loadingButton: freezed == loadingButton ? _self.loadingButton : loadingButton // ignore: cast_nullable_to_non_nullable
 as bool?,customerName: freezed == customerName ? _self.customerName : customerName // ignore: cast_nullable_to_non_nullable
 as String?,mobileNumber: freezed == mobileNumber ? _self.mobileNumber : mobileNumber // ignore: cast_nullable_to_non_nullable
-as String?,updateCustomerResponse: freezed == updateCustomerResponse ? _self.updateCustomerResponse : updateCustomerResponse // ignore: cast_nullable_to_non_nullable
+as String?,birthDate: freezed == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,anniversaryDate: freezed == anniversaryDate ? _self.anniversaryDate : anniversaryDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,updateCustomerResponse: freezed == updateCustomerResponse ? _self.updateCustomerResponse : updateCustomerResponse // ignore: cast_nullable_to_non_nullable
 as UpdateCustomerResponse?,updateCustomerStatus: null == updateCustomerStatus ? _self.updateCustomerStatus : updateCustomerStatus // ignore: cast_nullable_to_non_nullable
 as BooleanStatus,
   ));

@@ -48,11 +48,6 @@ class ProjectServicesDropdown
               : MediaQuery.of(context).size.width * (width ?? 1);
 
           // Preselect services if initialIds are provided
-          final preSelectedServices = initialIds != null
-              ? services
-              .where((service) => initialIds!.contains(service.id))
-              .toList()
-              : [];
 
           return Container(
             width: dropdownWidth,

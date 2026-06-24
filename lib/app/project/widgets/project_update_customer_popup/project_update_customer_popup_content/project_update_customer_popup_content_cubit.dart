@@ -27,12 +27,16 @@ class ProjectUpdateCustomerPopupContentCubit
     UpdateCustomerRequest createRequestData({
       required String customerId,
       required String name,
-      required String contact
+      required String contact,
+      DateTime? birthDate,
+      DateTime? anniversaryDate
       }) {
         final request = UpdateCustomerRequest(
           id: customerId,
           name: name,
-          contact: contact
+          contact: contact,
+          birthDate: birthDate,
+          anniversaryDate: anniversaryDate
         );
         return request;
       }

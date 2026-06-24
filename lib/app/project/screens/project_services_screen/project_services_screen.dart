@@ -76,7 +76,7 @@ class ProjectServicesScreen
               backgroundColor: AppColors.white,
               foregroundColor: AppColors.bgPrimary,
             ),
-            body: Column(
+            body: SafeArea(child: Column(
               children: [
                 // Search and Refresh Section
                 Container(
@@ -347,7 +347,7 @@ class ProjectServicesScreen
                   ),
                 ))
               ],
-            ),
+            )),
             floatingActionButton: state.projectGetAllServicesState?.getAllServicesResponse != null
                 ? Container(
               margin: edge_insets_b_50,

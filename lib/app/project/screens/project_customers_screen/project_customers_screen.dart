@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import '/app/themes/borders.dart';
 import '/app/themes/edge_insets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import 'project_customers_screen_controller.dart';
 import 'project_customers_screen_cubit.dart';
@@ -45,6 +46,38 @@ class ProjectCustomersScreen
     } finally {
       Navigator.of(context).pop(); // hide loader
     }
+  }
+
+  Widget _buildDateBadge(DateTime? date, String label, Color color) {
+    if (date == null) return SizedBox();
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: color.withOpacity(0.3)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            label == 'Birthday' ? Icons.cake : Icons.favorite,
+            color: color,
+            size: 12,
+          ),
+          SizedBox(width: 4),
+          Text(
+            '${DateFormat('dd MMM').format(date)}',
+            style: TextStyle(
+              fontSize: 11,
+              color: color,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -83,7 +116,7 @@ class ProjectCustomersScreen
                 ),
               ),
             ),
-            body: Column(
+            body: SafeArea(child: Column(
               children: [
                 // Search and Refresh Section
                 Container(
@@ -232,15 +265,20 @@ class ProjectCustomersScreen
                                 ),
 
                                 // Section Header
-                                Padding(
+                                Container(
                                   padding: edge_insets_b_16.add(edge_insets_x_5),
-                                  child: Text(
-                                    "Customer List",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.bgPrimary,
-                                    ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Customer List",
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.bgPrimary,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
 
@@ -251,16 +289,73 @@ class ProjectCustomersScreen
                                   itemCount: state.projectGetAllCustomersState!.getAllCustomersResponse!.customers!
                                       .where((customer) => state.searchText == null ||
                                       state.searchText!.isEmpty ||
-                                      customer.name!.toLowerCase().contains(state.searchText!.toLowerCase()))
+                                      customer.name!.toLowerCase().contains(state.searchText!.toLowerCase()) ||
+                                      (customer.contact != null &&
+                                          customer.contact!.isNotEmpty &&
+                                          customer.contact!
+                                              .toLowerCase()
+                                              .contains(state.searchText!.toLowerCase())))
                                       .length,
                                   separatorBuilder: (context, index) => SizedBox(height: 12),
                                   itemBuilder: (context, index) {
-                                    final filteredCustomers = state.projectGetAllCustomersState!.getAllCustomersResponse!.customers!
-                                        .where((customer) => state.searchText == null ||
+                                    final today = DateTime.now();
+
+                                    final allCustomers = state.projectGetAllCustomersState!
+                                        .getAllCustomersResponse!
+                                        .customers!
+                                        .where((customer) =>
+                                    state.searchText == null ||
                                         state.searchText!.isEmpty ||
-                                        customer.name!.toLowerCase().contains(state.searchText!.toLowerCase()))
+                                        customer.name!
+                                            .toLowerCase()
+                                            .contains(state.searchText!.toLowerCase()) ||
+                                        (customer.contact != null &&
+                                            customer.contact!.isNotEmpty &&
+                                            customer.contact!
+                                                .toLowerCase()
+                                                .contains(state.searchText!.toLowerCase())))
                                         .toList();
+
+                                    final todayWishCustomers = <Customers>[];
+                                    final remainingCustomers = <Customers>[];
+
+                                    for (final customer in allCustomers) {
+                                      final hasBirthdayToday =
+                                          customer.birthDate != null &&
+                                              customer.contact != null &&
+                                              customer.contact!.isNotEmpty &&
+                                              customer.birthDate!.day == today.day &&
+                                              customer.birthDate!.month == today.month;
+
+                                      final hasAnniversaryToday =
+                                          customer.anniversaryDate != null &&
+                                              customer.contact != null &&
+                                              customer.contact!.isNotEmpty &&
+                                              customer.anniversaryDate!.day == today.day &&
+                                              customer.anniversaryDate!.month == today.month;
+
+                                      if (hasBirthdayToday || hasAnniversaryToday) {
+                                        todayWishCustomers.add(customer);
+                                      } else {
+                                        remainingCustomers.add(customer);
+                                      }
+                                    }
+
+                                    // ✅ final list: wish customers first, rest unchanged
+                                    final filteredCustomers = [
+                                      ...todayWishCustomers,
+                                      ...remainingCustomers,
+                                    ];
                                     final customer = filteredCustomers[index];
+
+                                    final isTodayBirthday = customer.birthDate != null &&
+                                        customer.birthDate!.day == today.day &&
+                                        customer.birthDate!.month == today.month;
+
+                                    final isTodayAnniversary = customer.anniversaryDate != null &&
+                                        customer.anniversaryDate!.day == today.day &&
+                                        customer.anniversaryDate!.month == today.month;
+
                                     return Container(
                                       decoration: BoxDecoration(
                                         color: AppColors.white,
@@ -273,8 +368,10 @@ class ProjectCustomersScreen
                                           ),
                                         ],
                                         border: Border.all(
-                                          color: AppColors.grey2.withOpacity(0.1),
-                                          width: 1,
+                                          color: (isTodayBirthday || isTodayAnniversary)
+                                              ? Colors.amber.withOpacity(0.3)
+                                              : AppColors.grey2.withOpacity(0.1),
+                                          width: (isTodayBirthday || isTodayAnniversary) ? 2 : 1,
                                         ),
                                       ),
                                       child: Material(
@@ -287,32 +384,55 @@ class ProjectCustomersScreen
                                           child: Padding(
                                             padding: edge_insets_16,
                                             child: Row(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                // Enhanced Avatar
-                                                Container(
-                                                  width: 52,
-                                                  height: 52,
-                                                  decoration: BoxDecoration(
-                                                    gradient: LinearGradient(
-                                                      colors: [
-                                                        AppColors.bgPrimary,
-                                                        AppColors.bgPrimary.withOpacity(0.7),
-                                                      ],
-                                                    ),
-                                                    borderRadius: borderRadius.br_12,
-                                                    boxShadow: [
-                                                      BoxShadow(
-                                                        color: AppColors.bgPrimary.withOpacity(0.2),
-                                                        blurRadius: 6,
-                                                        offset: Offset(0, 2),
+                                                // Enhanced Avatar with Status
+                                                Stack(
+                                                  children: [
+                                                    Container(
+                                                      width: 52,
+                                                      height: 52,
+                                                      decoration: BoxDecoration(
+                                                        gradient: LinearGradient(
+                                                          colors: [
+                                                            AppColors.bgPrimary,
+                                                            AppColors.bgPrimary.withOpacity(0.7),
+                                                          ],
+                                                        ),
+                                                        borderRadius: borderRadius.br_12,
+                                                        boxShadow: [
+                                                          BoxShadow(
+                                                            color: AppColors.bgPrimary.withOpacity(0.2),
+                                                            blurRadius: 6,
+                                                            offset: Offset(0, 2),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ],
-                                                  ),
-                                                  child: Icon(
-                                                    Icons.person_rounded,
-                                                    color: AppColors.white,
-                                                    size: 24,
-                                                  ),
+                                                      child: Icon(
+                                                        Icons.person_rounded,
+                                                        color: AppColors.white,
+                                                        size: 24,
+                                                      ),
+                                                    ),
+                                                    if (isTodayBirthday || isTodayAnniversary)
+                                                      Positioned(
+                                                        top: -2,
+                                                        right: -2,
+                                                        child: Container(
+                                                          padding: EdgeInsets.all(4),
+                                                          decoration: BoxDecoration(
+                                                            color: Colors.amber,
+                                                            shape: BoxShape.circle,
+                                                            border: Border.all(color: AppColors.white, width: 2),
+                                                          ),
+                                                          child: Icon(
+                                                            isTodayBirthday ? Icons.cake : Icons.favorite,
+                                                            color: AppColors.white,
+                                                            size: 10,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                  ],
                                                 ),
                                                 SizedBox(width: 16),
 
@@ -321,27 +441,220 @@ class ProjectCustomersScreen
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text(
-                                                        customer.name!,
-                                                        style: TextStyle(
-                                                          fontSize: 16,
-                                                          fontWeight: FontWeight.w600,
-                                                          color: AppColors.bgPrimary,
-                                                        ),
+                                                      Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: [
+                                                          Expanded(
+                                                            child: Text(
+                                                              customer.name!,
+                                                              style: TextStyle(
+                                                                fontSize: 16,
+                                                                fontWeight: FontWeight.w600,
+                                                                color: AppColors.bgPrimary,
+                                                              ),
+                                                              overflow: TextOverflow.ellipsis,
+                                                            ),
+                                                          ),
+                                                          if (customer.birthDate != null || customer.anniversaryDate != null)
+                                                            Row(
+                                                              children: [
+                                                                if (customer.birthDate != null)
+                                                                  _buildDateBadge(customer.birthDate!, 'Birthday', Colors.pink),
+                                                                if (customer.birthDate != null && customer.anniversaryDate != null)
+                                                                  SizedBox(width: 6),
+                                                                if (customer.anniversaryDate != null)
+                                                                  _buildDateBadge(customer.anniversaryDate!, 'Anniversary', Colors.purple),
+                                                              ],
+                                                            ),
+                                                        ],
                                                       ),
-                                                      SizedBox(height: 4),
-                                                      Text(
-                                                        customer.contact!.isNotEmpty ?
-                                                        customer.contact!.startsWith('91')
-                                                            ? customer.contact!.substring(2)
-                                                            : customer.contact! : "No Contact",
-                                                        style: TextStyle(
-                                                          fontSize: 14,
-                                                          color: AppColors.grey1,
-                                                        ),
-                                                        maxLines: 1,
-                                                        overflow: TextOverflow.ellipsis,
+
+                                                      SizedBox(height: 6),
+
+                                                      Row(
+                                                        children: [
+                                                          Icon(
+                                                            Icons.phone_rounded,
+                                                            size: 14,
+                                                            color: AppColors.grey1,
+                                                          ),
+                                                          SizedBox(width: 6),
+                                                          Expanded(
+                                                            child: Text(
+                                                              customer.contact!.isNotEmpty ?
+                                                              customer.contact!.startsWith('91')
+                                                                  ? customer.contact!.substring(2)
+                                                                  : customer.contact! : "No Contact",
+                                                              style: TextStyle(
+                                                                fontSize: 14,
+                                                                color: AppColors.grey1,
+                                                              ),
+                                                              maxLines: 1,
+                                                              overflow: TextOverflow.ellipsis,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
+
+                                                      // if (customer.birthDate != null || customer.anniversaryDate != null)
+                                                      //   Padding(
+                                                      //     padding: const EdgeInsets.only(top: 8),
+                                                      //     child: Row(
+                                                      //       children: [
+                                                      //         if (customer.birthDate != null)
+                                                      //           Expanded(
+                                                      //             child: Container(
+                                                      //               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                                      //               decoration: BoxDecoration(
+                                                      //                 color: Colors.pink.withOpacity(0.05),
+                                                      //                 borderRadius: BorderRadius.circular(8),
+                                                      //                 border: Border.all(color: Colors.pink.withOpacity(0.2)),
+                                                      //               ),
+                                                      //               child: Row(
+                                                      //                 mainAxisSize: MainAxisSize.min,
+                                                      //                 children: [
+                                                      //                   Icon(
+                                                      //                     Icons.cake,
+                                                      //                     size: 14,
+                                                      //                     color: Colors.pink,
+                                                      //                   ),
+                                                      //                   SizedBox(width: 6),
+                                                      //                   Expanded(
+                                                      //                     child: Text(
+                                                      //                       DateFormat('dd MMM yyyy').format(customer.birthDate!),
+                                                      //                       style: TextStyle(
+                                                      //                         fontSize: 12,
+                                                      //                         color: Colors.pink.shade700,
+                                                      //                         fontWeight: FontWeight.w500,
+                                                      //                       ),
+                                                      //                       overflow: TextOverflow.ellipsis,
+                                                      //                     ),
+                                                      //                   ),
+                                                      //                 ],
+                                                      //               ),
+                                                      //             ),
+                                                      //           ),
+                                                      //
+                                                      //         if (customer.birthDate != null && customer.anniversaryDate != null)
+                                                      //           SizedBox(width: 8),
+                                                      //
+                                                      //         if (customer.anniversaryDate != null)
+                                                      //           Expanded(
+                                                      //             child: Container(
+                                                      //               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                                      //               decoration: BoxDecoration(
+                                                      //                 color: Colors.purple.withOpacity(0.05),
+                                                      //                 borderRadius: BorderRadius.circular(8),
+                                                      //                 border: Border.all(color: Colors.purple.withOpacity(0.2)),
+                                                      //               ),
+                                                      //               child: Row(
+                                                      //                 mainAxisSize: MainAxisSize.min,
+                                                      //                 children: [
+                                                      //                   Icon(
+                                                      //                     Icons.favorite,
+                                                      //                     size: 14,
+                                                      //                     color: Colors.purple,
+                                                      //                   ),
+                                                      //                   SizedBox(width: 6),
+                                                      //                   Expanded(
+                                                      //                     child: Text(
+                                                      //                       DateFormat('dd MMM yyyy').format(customer.anniversaryDate!),
+                                                      //                       style: TextStyle(
+                                                      //                         fontSize: 12,
+                                                      //                         color: Colors.purple.shade700,
+                                                      //                         fontWeight: FontWeight.w500,
+                                                      //                       ),
+                                                      //                       overflow: TextOverflow.ellipsis,
+                                                      //                     ),
+                                                      //                   ),
+                                                      //                 ],
+                                                      //               ),
+                                                      //             ),
+                                                      //           ),
+                                                      //       ],
+                                                      //     ),
+                                                      //   ),
+
+                                                      // 🎂 Birthday Wishes Button
+
+
+
+                                                      if (isTodayBirthday && customer.contact != null && customer.contact!.isNotEmpty)
+                                                        Padding(
+                                                          padding: const EdgeInsets.only(top: 8),
+                                                          child: ElevatedButton(
+                                                            style: ElevatedButton.styleFrom(
+                                                              backgroundColor: Colors.pink,
+                                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                                              shape: RoundedRectangleBorder(
+                                                                borderRadius: BorderRadius.circular(8),
+                                                              ),
+                                                              elevation: 2,
+                                                            ),
+                                                            onPressed: () {
+                                                              final mobile = customer.contact!.startsWith('91')
+                                                                  ? customer.contact!
+                                                                  : '91${customer.contact}';
+
+                                                              getCubit(context).openWhatsApp(
+                                                                mobile,
+                                                                "🎉 Happy Birthday from RV Salon! 🎂✨\n"
+                                                                    "Wishing you a wonderful day filled with joy and smiles.\n\n"
+                                                                    "– Team RV Salon 💇‍♀️💇‍♂️",
+                                                              );
+                                                            },
+                                                            child: Row(
+                                                              mainAxisSize: MainAxisSize.min,
+                                                              children: [
+                                                                Icon(Icons.cake, size: 16, color: AppColors.white,),
+                                                                SizedBox(width: 6),
+                                                                const Text(
+                                                                  "Send Birthday Wishes",
+                                                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.white),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+
+                                                      // 💍 Anniversary Wishes Button
+                                                      if (isTodayAnniversary && customer.contact != null && customer.contact!.isNotEmpty)
+                                                        Padding(
+                                                          padding: const EdgeInsets.only(top: 8),
+                                                          child: ElevatedButton(
+                                                            style: ElevatedButton.styleFrom(
+                                                              backgroundColor: Colors.purple,
+                                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                                              shape: RoundedRectangleBorder(
+                                                                borderRadius: BorderRadius.circular(8),
+                                                              ),
+                                                              elevation: 2,
+                                                            ),
+                                                            onPressed: () {
+                                                              final mobile = customer.contact!.startsWith('91')
+                                                                  ? customer.contact!
+                                                                  : '91${customer.contact}';
+
+                                                              getCubit(context).openWhatsApp(
+                                                                mobile,
+                                                                "💐 Happy Anniversary from RV Salon! 💍✨\n"
+                                                                    "Wishing you many more years of happiness and togetherness.\n\n"
+                                                                    "– Team RV Salon 💇‍♀️💇‍♂️",
+                                                              );
+                                                            },
+                                                            child: Row(
+                                                              mainAxisSize: MainAxisSize.min,
+                                                              children: [
+                                                                Icon(Icons.favorite, size: 16, color: AppColors.white,),
+                                                                SizedBox(width: 6),
+                                                                const Text(
+                                                                  "Send Anniversary Wishes",
+                                                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.white),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
                                                     ],
                                                   ),
                                                 ),
@@ -447,7 +760,7 @@ class ProjectCustomersScreen
                   ),
                 ))
               ],
-            ),
+            )),
             floatingActionButton: state.projectGetAllCustomersState?.getAllCustomersResponse != null
                 ? Container(
               margin: edge_insets_b_50.add(edge_insets_r_16),

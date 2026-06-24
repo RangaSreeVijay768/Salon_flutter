@@ -4,6 +4,7 @@ import 'package:basic/app/project/screens/project_analytics_by_date_screen/proje
 import 'package:basic/app/project/screens/project_analytics_by_month_screen/project_analytics_by_month_screen.dart';
 import 'package:basic/app/project/screens/project_analytics_by_range_screen/project_analytics_by_range_screen.dart';
 import 'package:basic/app/project/screens/project_customers_screen/project_customers_screen.dart';
+import 'package:basic/app/project/screens/project_products_screen/project_products_screen.dart';
 import 'package:basic/app/project/screens/project_records_screen/project_records_screen.dart';
 import 'package:basic/app/project/screens/project_services_screen/project_services_screen.dart';
 import 'package:basic/app/project/screens/projects_employees_screen/projects_employees_screen.dart';
@@ -80,7 +81,7 @@ class ProjectDashboardScreen
                   ),
                 ),
                 drawer: ProjectDrawerWidget(),
-                body: Container(
+                body: SafeArea(child: Container(
                   child: Column(
                     children: [
                       Container(
@@ -121,32 +122,29 @@ class ProjectDashboardScreen
                               iconColor: Colors.purple.shade700,
                               backgroundColor: Colors.purple.shade50,
                             ),
+                            _buildEnhancedQuickAccessButton(
+                              context: context,
+                              icon: Icons.inventory_2_outlined,
+                              label: "Inventory",
+                              screen: ProjectProductsScreen(),
+                              iconColor: Colors.teal.shade700,
+                              backgroundColor: Colors.teal.shade50,
+                            ),
                           ],
                         ),
                       ),
-                      // TabBar(
-                      //   padding: edge_insets_0,
-                      //   indicatorColor: AppColors.bgPrimary,
-                      //   labelColor: AppColors.bgPrimary,
-                      //   unselectedLabelColor: AppColors.grey1,
-                      //   tabs: [
-                      //     Tab(text: "By Date"),
-                      //     Tab(text: "By Month"),
-                      //     Tab(text: "By Range"),
-                      //   ],
-                      // ),
                       Expanded(
                           child: TabBarView(
-                          children: [
-                            ProjectAnalyticsByDateScreen(),
-                            ProjectAnalyticsByMonthScreen(),
-                            ProjectAnalyticsByRangeScreen()
-                          ]
-                      ))
+                              children: [
+                                ProjectAnalyticsByDateScreen(),
+                                ProjectAnalyticsByMonthScreen(),
+                                ProjectAnalyticsByRangeScreen()
+                              ]
+                          ))
 
                     ],
                   ),
-                ),
+                ),)
               )
           );
         },
@@ -170,7 +168,7 @@ class ProjectDashboardScreen
             Container(
               decoration: BoxDecoration(
                 color: backgroundColor,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.1),
@@ -182,9 +180,9 @@ class ProjectDashboardScreen
               child: IconButton(
                 style: IconButton.styleFrom(
                   backgroundColor: Colors.transparent,
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(12),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 onPressed: () {

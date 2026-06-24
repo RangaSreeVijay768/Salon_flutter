@@ -20,12 +20,14 @@ class CustomersModels {
 class Customers {
   String? name;
   String? contact;
+  DateTime? birthDate;
+  DateTime? anniversaryDate;
   String? createdAt;
   String? updatedAt;
   CreatedBy? createdBy;
   String? id;
 
-  Customers({this.name, this.contact, this.createdAt, this.updatedAt, this.createdBy, this.id});
+  Customers({this.name, this.contact, this.birthDate, this.anniversaryDate, this.createdAt, this.updatedAt, this.createdBy, this.id});
 
     factory Customers.fromJson(Map<String, dynamic> json) =>
           _$CustomersFromJson(json);

@@ -12,6 +12,8 @@ abstract class ProjectUpdateRecordPopupContentState
     double? amount,
     ProjectCustomersDropdownState? projectCustomersDropdownState,
     ProjectServicesDropdownState? projectServicesDropdownState,
-    ProjectEmployeesDropdownState? projectEmployeesDropdownState
+    ProjectEmployeesDropdownState? projectEmployeesDropdownState,
+    ProjectProductsDropdownState? projectProductsDropdownState,
+    @Default({}) Map<String, int>? productQty,
   }) = _Initial;
 }

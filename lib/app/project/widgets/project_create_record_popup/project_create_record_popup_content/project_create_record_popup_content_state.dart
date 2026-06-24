@@ -15,6 +15,8 @@ abstract class ProjectCreateRecordPopupContentState
     ProjectGetAllEmployeesState? projectGetAllEmployeesState,
     ProjectCustomersDropdownState? projectCustomersDropdownState,
     ProjectServicesDropdownState? projectServicesDropdownState,
-    ProjectEmployeesDropdownState? projectEmployeesDropdownState
+    ProjectEmployeesDropdownState? projectEmployeesDropdownState,
+    ProjectProductsDropdownState? projectProductsDropdownState,
+    @Default({}) Map<String, int>? productQty,
   }) = _Initial;
 }

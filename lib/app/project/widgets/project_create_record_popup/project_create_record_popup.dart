@@ -1,5 +1,6 @@
 import 'package:basic/app/project/models/customers_models.dart';
 import 'package:basic/app/project/models/employees_models.dart';
+import 'package:basic/app/project/models/products_models.dart';
 import 'package:basic/app/project/models/services_models.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/widgets.dart';
@@ -29,8 +30,9 @@ class ProjectCreateRecordPopup
   List<Customers> customers;
   List<Services> services;
   List<Employees> employees;
+  List<Products> products;
   ProjectCreateRecordPopup(
-      {Key? key, super.controller, super.onStateChanged, super.onPopupClosed, required this.employees, required this.services, required this.customers})
+      {Key? key, super.controller, super.onStateChanged, super.onPopupClosed, required this.employees, required this.services, required this.customers, required this.products})
       : super(key: key);
 
   @override
@@ -74,6 +76,6 @@ class ProjectCreateRecordPopup
 
   @override
   Widget getPopupContentWidget({required BuildContext context}) {
-    return ProjectCreateRecordPopupContent(customers: customers, employees: employees, services: services,);
+    return ProjectCreateRecordPopupContent(customers: customers, employees: employees, services: services, products: products);
   }
 }

@@ -6,6 +6,8 @@ part 'create_customer_request.g.dart';
 class CreateCustomerRequest {
   String? name;
   String? contact;
+  DateTime? birthDate;
+  DateTime? anniversaryDate;
   String? userId;
 
   factory CreateCustomerRequest.fromJson(Map<String, dynamic> json) =>
@@ -13,5 +15,5 @@ class CreateCustomerRequest {
 
   Map<String, dynamic> toJson() => _$CreateCustomerRequestToJson(this);
 
-  CreateCustomerRequest({this.name, this.contact, this.userId});
+  CreateCustomerRequest({this.name, this.contact, this.userId, this.anniversaryDate, this.birthDate});
 }

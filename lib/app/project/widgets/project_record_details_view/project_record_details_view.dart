@@ -132,7 +132,9 @@ class ProjectRecordDetailsView
                           ],
                         ),
 
-                        SizedBox(height: 24),
+                        SizedBox(height: 12),
+                        Divider(height: 1,),
+                        SizedBox(height: 12),
 
                         // Service Information
                         _buildDetailSection(
@@ -157,7 +159,225 @@ class ProjectRecordDetailsView
                           ],
                         ),
 
-                        SizedBox(height: 24),
+
+
+                        SizedBox(height: 12),
+                        Divider(height: 1,),
+                        SizedBox(height: 12),
+
+                        if (record.product != null && record.product!.isNotEmpty)
+                          _buildDetailSection(
+                            icon: Icons.shopping_bag,
+                            title: "Products",
+                            children: [
+                              // Product Table
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: borderRadius.br_12,
+                                  border: Border.all(
+                                    color: AppColors.grey3.withOpacity(0.3),
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    // Table Header
+                                    Container(
+                                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.bgPrimary01.withOpacity(0.08),
+                                        border: Border(bottom: BorderSide(
+                                          color: AppColors.grey3.withOpacity(0.3),
+                                          width: 1,
+                                        )),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            flex: 2,
+                                            child: Text(
+                                              "PRODUCT",
+                                              style: TextStyle(
+                                                fontSize: Fonts.fontSize13,
+                                                fontWeight: Fonts.f600,
+                                                color: AppColors.textHeading,
+                                                letterSpacing: 0.5,
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Text(
+                                              "QTY",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                fontSize: Fonts.fontSize13,
+                                                fontWeight: Fonts.f600,
+                                                color: AppColors.textHeading,
+                                                letterSpacing: 0.5,
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Text(
+                                              "TOTAL",
+                                              textAlign: TextAlign.right,
+                                              style: TextStyle(
+                                                fontSize: Fonts.fontSize13,
+                                                fontWeight: Fonts.f600,
+                                                color: AppColors.textHeading,
+                                                letterSpacing: 0.5,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    // Table Rows
+                                    ...record.product!.asMap().entries.map((entry) {
+                                      final index = entry.key;
+                                      final p = entry.value;
+                                      final productTotal = (p.price ?? 0) * (p.quantity ?? 0);
+
+                                      return Container(
+                                        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: index.isEven ? Colors.white : AppColors.grey1.withOpacity(0.1),
+                                          border: index < record.product!.length - 1 ? Border(bottom: BorderSide(
+                                            color: AppColors.grey3.withOpacity(0.15),
+                                            width: 1,
+                                          )) : null,
+                                        ),
+                                        child: Row(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            // Product Name Column
+                                            Expanded(
+                                              flex: 2,
+                                              child: Text(
+                                                p.name ?? "Unnamed Product",
+                                                style: TextStyle(
+                                                  fontSize: Fonts.fontSize14,
+                                                  fontWeight: Fonts.f500,
+                                                  color: AppColors.textHeading,
+                                                ),
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+
+                                            // Quantity Column
+                                            Expanded(
+                                              child: Container(
+                                                alignment: Alignment.center,
+                                                child: Container(
+                                                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                                  decoration: BoxDecoration(
+                                                    color: AppColors.blueAccent.withOpacity(0.1),
+                                                    borderRadius: BorderRadius.circular(6),
+                                                  ),
+                                                  child: Text(
+                                                    "×${p.quantity?.toString() ?? "1"}",
+                                                    style: TextStyle(
+                                                      fontSize: Fonts.fontSize13,
+                                                      fontWeight: Fonts.f600,
+                                                      color: AppColors.blueAccent,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+
+
+                                            // Total Column
+                                            Expanded(
+                                              child: Container(
+                                                alignment: Alignment.centerRight,
+                                                child: Text(
+                                                  "₹${productTotal.toStringAsFixed(2)}",
+                                                  style: TextStyle(
+                                                    fontSize: Fonts.fontSize14,
+                                                    fontWeight: Fonts.f600,
+                                                    color: AppColors.warningDark,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    }).toList(),
+                                  ],
+                                ),
+                              ),
+
+                              // Optional: Add a summary card below the table
+                              if (record.product!.length > 1) ...[
+                                SizedBox(height: 8),
+                                Container(
+                                  padding: edge_insets_x_12_y_8,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.blueAccent.withOpacity(0.05),
+                                    borderRadius: borderRadius.br_12,
+                                    border: Border.all(
+                                      color: AppColors.blueAccent.withOpacity(0.1),
+                                      width: 1,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "Summary",
+                                            style: TextStyle(
+                                              fontSize: Fonts.fontSize13,
+                                              fontWeight: Fonts.f600,
+                                              color: AppColors.textHeading,
+                                            ),
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            "${record.product!.length} ${record.product!.length == 1 ? 'item' : 'items'}",
+                                            style: TextStyle(
+                                              fontSize: Fonts.fontSize12,
+                                              color: AppColors.grey6,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        children: [
+                                          Text(
+                                            "Products Total",
+                                            style: TextStyle(
+                                              fontSize: Fonts.fontSize13,
+                                              color: AppColors.grey6,
+                                            ),
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            "₹${record.product!.fold<double>(0, (sum, p) => sum + ((p.price ?? 0) * (p.quantity ?? 0))).toStringAsFixed(2)}",
+                                            style: TextStyle(
+                                              fontSize: Fonts.fontSize16,
+                                              fontWeight: Fonts.f700,
+                                              color: AppColors.warningDark,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        SizedBox(height: 12),
+                        Divider(height: 1,),
+                        SizedBox(height: 12),
 
                         // Booking Information
                         _buildDetailSection(
@@ -190,7 +410,9 @@ class ProjectRecordDetailsView
                           ],
                         ),
 
-                        SizedBox(height: 24),
+                        SizedBox(height: 12),
+                        Divider(height: 1,),
+                        SizedBox(height: 12),
 
                         // Record Metadata
                         _buildDetailSection(

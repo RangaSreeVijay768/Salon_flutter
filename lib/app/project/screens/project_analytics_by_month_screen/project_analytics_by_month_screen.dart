@@ -1,5 +1,4 @@
 import 'dart:math' as Math;
-import 'package:flutter_custom_month_picker/flutter_custom_month_picker.dart';
 import 'package:basic/app/core/utils/date_time/app_date_time_utils.dart';
 import 'package:basic/app/project/models/analytics_models.dart';
 import 'package:basic/app/project/widgets/project_get_all_analytics/project_get_all_analytics.dart';
@@ -64,7 +63,7 @@ class ProjectAnalyticsByMonthScreen
           initializeController(context);
           return Scaffold(
             backgroundColor: AppColors.white,
-            body: Container(
+            body: SafeArea(child: Container(
               child: Column(
                 children: [
                   ProjectGetAllAnalytics(
@@ -181,7 +180,7 @@ class ProjectAnalyticsByMonthScreen
 
                 ],
               ),
-            ),
+            )),
             bottomNavigationBar: Container(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
@@ -205,34 +204,26 @@ class ProjectAnalyticsByMonthScreen
                     ),
                   ),
                   InkWell(
-                    onTap: () async {
-                      showMonthPicker(
-                        context,
-                        onSelected: (month, year) {
-                          // Update state with the selected month and year
-                          getCubit(context)
-                              .emitState(state.copyWith(
-                              selectedMonth: month,
-                              selectedYear: year,
-                              startDate: DateTime(year, month, 1),
-                              endDate: DateTime(year, month + 1, 0)
-                          ));
+                    onTap: () {
+                      showCustomMonthPicker(
+                        context: context,
+                        initialMonth: state.selectedMonth!,
+                        initialYear: state.selectedYear!,
+                        onSubmit: (month, year) async {
                           final startDate = DateTime(year, month, 1);
                           final endDate = DateTime(year, month + 1, 0);
-                          fetchRecords(context, startDate, endDate);
+
+                          getCubit(context).emitState(
+                            state.copyWith(
+                              selectedMonth: month,
+                              selectedYear: year,
+                              startDate: startDate,
+                              endDate: endDate,
+                            ),
+                          );
+
+                          await fetchRecords(context, startDate, endDate);
                         },
-                        initialSelectedMonth: state.selectedMonth,
-                        initialSelectedYear: state.selectedYear,
-                        firstYear: 2000,
-                        lastYear: 2040,
-                        firstEnabledMonth: 1,
-                        lastEnabledMonth: 12,
-                        selectButtonText: 'OK',
-                        cancelButtonText: 'Cancel',
-                        highlightColor: Colors.purple,
-                        textColor: Colors.black,
-                        contentBackgroundColor: Colors.white,
-                        dialogBackgroundColor: Colors.grey[200],
                       );
                     },
                     borderRadius: BorderRadius.circular(12),
@@ -349,6 +340,181 @@ class ProjectAnalyticsByMonthScreen
     );
   }
 
+
+  void showCustomMonthPicker({
+    required BuildContext context,
+    required int initialMonth,
+    required int initialYear,
+    required Function(int month, int year) onSubmit,
+  }) {
+    int selectedMonth = initialMonth;
+    int selectedYear = initialYear;
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        final width = MediaQuery.of(context).size.width;
+        final childAspectRatio = width > 700 ? 4.4 : 2.2;
+
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              insetPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              backgroundColor: Colors.white,
+              elevation: 8,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+
+              /// 🔹 HEADER (Year selector)
+              titlePadding: EdgeInsets.fromLTRB(20, 20, 20, 8),
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    splashRadius: 22,
+                    style: IconButton.styleFrom(
+                      side: BorderSide(color: AppColors.bgPrimary, width: 1)
+                    ),
+                    icon: Icon(Icons.chevron_left, size: 28),
+                    onPressed: () {
+                      setState(() => selectedYear--);
+                    },
+                  ),
+                  Container(
+                    padding:
+                    EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.bgPrimary.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      "$selectedYear",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18,
+                        color: AppColors.bgPrimary,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    splashRadius: 22,
+                    style: IconButton.styleFrom(
+                        side: BorderSide(color: AppColors.bgPrimary, width: 1)
+                    ),
+                    icon: Icon(Icons.chevron_right, size: 28),
+                    onPressed: () {
+                      setState(() => selectedYear++);
+                    },
+                  ),
+                ],
+              ),
+
+              /// 🔹 MONTH GRID
+              contentPadding:
+              EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              content: SizedBox(
+                width: double.maxFinite,
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  physics: BouncingScrollPhysics(),
+                  itemCount: 12,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: childAspectRatio,
+                  ),
+                  itemBuilder: (context, index) {
+                    final month = index + 1;
+                    final isSelected = month == selectedMonth;
+
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () {
+                        setState(() => selectedMonth = month);
+                      },
+                      child: AnimatedContainer(
+                        duration: Duration(milliseconds: 200),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.bgPrimary
+                              : Colors.grey.shade100,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.bgPrimary
+                                : Colors.grey.shade300,
+                          ),
+                          boxShadow: isSelected
+                              ? [
+                            BoxShadow(
+                              color: AppColors.bgPrimary
+                                  .withOpacity(0.25),
+                              blurRadius: 8,
+                              offset: Offset(0, 4),
+                            )
+                          ]
+                              : [],
+                        ),
+                        child: Text(
+                          AppDateTimeUtils.getMonthName(month),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                            color:
+                            isSelected ? Colors.white : Colors.black87,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+
+              /// 🔹 ACTION BUTTONS
+              actionsPadding:
+              EdgeInsets.fromLTRB(16, 8, 16, 16),
+              actions: [
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.grey[700],
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                  child: Text("Cancel"),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.bgPrimary,
+                    foregroundColor: Colors.white,
+                    padding:
+                    EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context); // close first
+                    onSubmit(selectedMonth, selectedYear); // callback
+                  },
+                  child: Text(
+                    "Submit",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+
+
   Widget _buildEnhancedKpiCard(String title, String value, IconData icon, Color color) {
     return Container(
       decoration: BoxDecoration(
@@ -387,6 +553,8 @@ class ProjectAnalyticsByMonthScreen
                     color: Colors.grey[600],
                     fontWeight: FontWeight.w500,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -396,7 +564,7 @@ class ProjectAnalyticsByMonthScreen
                     fontWeight: FontWeight.w700,
                     color: Colors.grey[800],
                   ),
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

@@ -17,6 +17,9 @@ UpdateRecordRequest _$UpdateRecordRequestFromJson(Map<String, dynamic> json) =>
           ?.map((e) => e as String?)
           .toList(),
       customerId: json['customerId'] as String?,
+      productList: (json['productList'] as List<dynamic>?)
+          ?.map((e) => ProductList.fromJson(e as Map<String, dynamic>))
+          .toList(),
       paymentType: json['paymentType'] as String?,
       paymentStatus: json['paymentStatus'] as String?,
       date: json['date'] == null
@@ -31,6 +34,7 @@ Map<String, dynamic> _$UpdateRecordRequestToJson(
   'customerId': instance.customerId,
   'serviceId': instance.serviceId,
   'employeeId': instance.employeeId,
+  'productList': instance.productList?.map((e) => e.toJson()).toList(),
   'date': instance.date?.toIso8601String(),
   'amount': instance.amount,
   'paymentStatus': instance.paymentStatus,

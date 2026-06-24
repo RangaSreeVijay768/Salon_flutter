@@ -107,6 +107,36 @@ class _RecordsRestClient implements RecordsRestClient {
   }
 
   @override
+  Future<GetAllPreviousPendingRecordsResponse> getAllPreviousPendingRecords(
+    GetAllPreviousPendingRecordsRequest request,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final _options = _setStreamType<GetAllPreviousPendingRecordsResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/records/getAllPreviousPendingRecords',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GetAllPreviousPendingRecordsResponse _value;
+    try {
+      _value = GetAllPreviousPendingRecordsResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<GetAllAnalyticsResponse> getAllAnalytics(
     GetAllAnalyticsRequest request,
     String startDate,

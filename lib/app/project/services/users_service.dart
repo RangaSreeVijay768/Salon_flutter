@@ -48,7 +48,7 @@ class UsersService {
 
   Future<bool> deleteUserAuthTokenFromSharedPreferences() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    return sharedPreferences.remove("user");
+    return await sharedPreferences.clear();
   }
 
 

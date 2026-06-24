@@ -89,7 +89,7 @@ class ProjectUsersScreen
                   ],
                 ),
               ),
-              body: Container(
+              body: SafeArea(child: Container(
                 padding: edge_insets_16,
                 child: Column(
                   children: [
@@ -107,7 +107,7 @@ class ProjectUsersScreen
                         children: [
                           // Super Admin Tab (Role 2)
                           if(isSuperAdmin)
-                          _buildUserList(_sortUsersWithCurrentFirst(_filterUsersByRole(state.projectGetAllUsersState!.getAllUsersResponse!.users!, "2"))),
+                            _buildUserList(_sortUsersWithCurrentFirst(_filterUsersByRole(state.projectGetAllUsersState!.getAllUsersResponse!.users!, "2"))),
 
                           // Admin Tab (Role 1)
                           _buildUserList(_sortUsersWithCurrentFirst(_filterUsersByRole(state.projectGetAllUsersState!.getAllUsersResponse!.users!, "1"))),
@@ -151,7 +151,7 @@ class ProjectUsersScreen
                     ),
                   ],
                 ),
-              ),
+              )),
               floatingActionButton: state.projectGetAllUsersState?.getAllUsersResponse != null
                   ? ProjectCreateUserPopup(
                 onPopupClosed: (popupData) async{
@@ -402,7 +402,6 @@ class ProjectUsersScreen
                             ),
                           ),
 
-                          if(!isCurrentUser)
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
@@ -415,6 +414,7 @@ class ProjectUsersScreen
                                 },
                               ),
                               SizedBox(height: 4,),
+                              if(!isCurrentUser)
                               ProjectDeleteUserPopup(
                                   user: user,
                                 onPopupClosed: (popupData) async{

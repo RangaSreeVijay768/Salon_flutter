@@ -28,12 +28,16 @@ class ProjectCreateCustomerPopupContentCubit
 
     CreateCustomerRequest createRequestData({
       required String name,
-      String? contact
+      String? contact,
+      DateTime? birthDate,
+      DateTime? anniversaryDate
       }) {
         final request = CreateCustomerRequest(
           name: name,
           contact: contact,
-            userId: AuthenticationUtils.loggedUser!.user!.id
+            userId: AuthenticationUtils.loggedUser!.user!.id,
+          birthDate: birthDate,
+          anniversaryDate: anniversaryDate
         );
         return request;
       }

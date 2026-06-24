@@ -65,7 +65,7 @@ class ProjectAnalyticsByRangeScreen
           initializeController(context);
           return Scaffold(
             backgroundColor: AppColors.white,
-            body: Container(
+            body: SafeArea(child: Container(
               child: Column(
                 children: [
                   ProjectGetAllAnalytics(
@@ -181,7 +181,7 @@ class ProjectAnalyticsByRangeScreen
 
                 ],
               ),
-            ),
+            )),
             bottomNavigationBar: Container(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
@@ -456,6 +456,8 @@ class ProjectAnalyticsByRangeScreen
                     color: Colors.grey[600],
                     fontWeight: FontWeight.w500,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -465,7 +467,7 @@ class ProjectAnalyticsByRangeScreen
                     fontWeight: FontWeight.w700,
                     color: Colors.grey[800],
                   ),
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

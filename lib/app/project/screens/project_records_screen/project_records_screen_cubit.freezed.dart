@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProjectRecordsScreenState {
 
- ProjectGetAllRecordsState? get projectGetAllRecordsState; ProjectGetAllCustomersState? get projectGetAllCustomersState; ProjectGetAllServicesState? get projectGetAllServicesState; ProjectGetAllEmployeesState? get projectGetAllEmployeesState; ProjectGetFilteredRecordsState? get projectGetFilteredRecordsState; ProjectRecordsFiltersSidesheetState? get projectRecordsFiltersSidesheetState; ProjectGetAllUsersState? get projectGetAllUsersState; String? get startDate; String? get endDate; String? get customerId; String? get employeeId; String? get serviceId; String? get paymentType; String? get userId; bool? get isFetchingRecords; String? get searchText; bool get showFilters;
+ ProjectGetAllRecordsState? get projectGetAllRecordsState; ProjectGetAllCustomersState? get projectGetAllCustomersState; ProjectGetAllServicesState? get projectGetAllServicesState; ProjectGetAllEmployeesState? get projectGetAllEmployeesState; ProjectGetFilteredRecordsState? get projectGetFilteredRecordsState; ProjectRecordsFiltersSidesheetState? get projectRecordsFiltersSidesheetState; ProjectGetAllUsersState? get projectGetAllUsersState; ProjectGetAllProductsState? get projectGetAllProductsState; ProjectGetAllPreviousPendingRecordsState? get projectGetAllPreviousPendingRecordsState; String? get startDate; String? get endDate; String? get customerId; String? get employeeId; String? get serviceId; String? get productId; String? get paymentType; String? get userId; bool? get isFetchingRecords; String? get searchText; bool get showFilters;
 /// Create a copy of ProjectRecordsScreenState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ProjectRecordsScreenStateCopyWith<ProjectRecordsScreenState> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectRecordsScreenState&&(identical(other.projectGetAllRecordsState, projectGetAllRecordsState) || other.projectGetAllRecordsState == projectGetAllRecordsState)&&(identical(other.projectGetAllCustomersState, projectGetAllCustomersState) || other.projectGetAllCustomersState == projectGetAllCustomersState)&&(identical(other.projectGetAllServicesState, projectGetAllServicesState) || other.projectGetAllServicesState == projectGetAllServicesState)&&(identical(other.projectGetAllEmployeesState, projectGetAllEmployeesState) || other.projectGetAllEmployeesState == projectGetAllEmployeesState)&&(identical(other.projectGetFilteredRecordsState, projectGetFilteredRecordsState) || other.projectGetFilteredRecordsState == projectGetFilteredRecordsState)&&(identical(other.projectRecordsFiltersSidesheetState, projectRecordsFiltersSidesheetState) || other.projectRecordsFiltersSidesheetState == projectRecordsFiltersSidesheetState)&&(identical(other.projectGetAllUsersState, projectGetAllUsersState) || other.projectGetAllUsersState == projectGetAllUsersState)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isFetchingRecords, isFetchingRecords) || other.isFetchingRecords == isFetchingRecords)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.showFilters, showFilters) || other.showFilters == showFilters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectRecordsScreenState&&(identical(other.projectGetAllRecordsState, projectGetAllRecordsState) || other.projectGetAllRecordsState == projectGetAllRecordsState)&&(identical(other.projectGetAllCustomersState, projectGetAllCustomersState) || other.projectGetAllCustomersState == projectGetAllCustomersState)&&(identical(other.projectGetAllServicesState, projectGetAllServicesState) || other.projectGetAllServicesState == projectGetAllServicesState)&&(identical(other.projectGetAllEmployeesState, projectGetAllEmployeesState) || other.projectGetAllEmployeesState == projectGetAllEmployeesState)&&(identical(other.projectGetFilteredRecordsState, projectGetFilteredRecordsState) || other.projectGetFilteredRecordsState == projectGetFilteredRecordsState)&&(identical(other.projectRecordsFiltersSidesheetState, projectRecordsFiltersSidesheetState) || other.projectRecordsFiltersSidesheetState == projectRecordsFiltersSidesheetState)&&(identical(other.projectGetAllUsersState, projectGetAllUsersState) || other.projectGetAllUsersState == projectGetAllUsersState)&&(identical(other.projectGetAllProductsState, projectGetAllProductsState) || other.projectGetAllProductsState == projectGetAllProductsState)&&(identical(other.projectGetAllPreviousPendingRecordsState, projectGetAllPreviousPendingRecordsState) || other.projectGetAllPreviousPendingRecordsState == projectGetAllPreviousPendingRecordsState)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isFetchingRecords, isFetchingRecords) || other.isFetchingRecords == isFetchingRecords)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.showFilters, showFilters) || other.showFilters == showFilters));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,projectGetAllRecordsState,projectGetAllCustomersState,projectGetAllServicesState,projectGetAllEmployeesState,projectGetFilteredRecordsState,projectRecordsFiltersSidesheetState,projectGetAllUsersState,startDate,endDate,customerId,employeeId,serviceId,paymentType,userId,isFetchingRecords,searchText,showFilters);
+int get hashCode => Object.hashAll([runtimeType,projectGetAllRecordsState,projectGetAllCustomersState,projectGetAllServicesState,projectGetAllEmployeesState,projectGetFilteredRecordsState,projectRecordsFiltersSidesheetState,projectGetAllUsersState,projectGetAllProductsState,projectGetAllPreviousPendingRecordsState,startDate,endDate,customerId,employeeId,serviceId,productId,paymentType,userId,isFetchingRecords,searchText,showFilters]);
 
 @override
 String toString() {
-  return 'ProjectRecordsScreenState(projectGetAllRecordsState: $projectGetAllRecordsState, projectGetAllCustomersState: $projectGetAllCustomersState, projectGetAllServicesState: $projectGetAllServicesState, projectGetAllEmployeesState: $projectGetAllEmployeesState, projectGetFilteredRecordsState: $projectGetFilteredRecordsState, projectRecordsFiltersSidesheetState: $projectRecordsFiltersSidesheetState, projectGetAllUsersState: $projectGetAllUsersState, startDate: $startDate, endDate: $endDate, customerId: $customerId, employeeId: $employeeId, serviceId: $serviceId, paymentType: $paymentType, userId: $userId, isFetchingRecords: $isFetchingRecords, searchText: $searchText, showFilters: $showFilters)';
+  return 'ProjectRecordsScreenState(projectGetAllRecordsState: $projectGetAllRecordsState, projectGetAllCustomersState: $projectGetAllCustomersState, projectGetAllServicesState: $projectGetAllServicesState, projectGetAllEmployeesState: $projectGetAllEmployeesState, projectGetFilteredRecordsState: $projectGetFilteredRecordsState, projectRecordsFiltersSidesheetState: $projectRecordsFiltersSidesheetState, projectGetAllUsersState: $projectGetAllUsersState, projectGetAllProductsState: $projectGetAllProductsState, projectGetAllPreviousPendingRecordsState: $projectGetAllPreviousPendingRecordsState, startDate: $startDate, endDate: $endDate, customerId: $customerId, employeeId: $employeeId, serviceId: $serviceId, productId: $productId, paymentType: $paymentType, userId: $userId, isFetchingRecords: $isFetchingRecords, searchText: $searchText, showFilters: $showFilters)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $ProjectRecordsScreenStateCopyWith<$Res>  {
   factory $ProjectRecordsScreenStateCopyWith(ProjectRecordsScreenState value, $Res Function(ProjectRecordsScreenState) _then) = _$ProjectRecordsScreenStateCopyWithImpl;
 @useResult
 $Res call({
- ProjectGetAllRecordsState? projectGetAllRecordsState, ProjectGetAllCustomersState? projectGetAllCustomersState, ProjectGetAllServicesState? projectGetAllServicesState, ProjectGetAllEmployeesState? projectGetAllEmployeesState, ProjectGetFilteredRecordsState? projectGetFilteredRecordsState, ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState, ProjectGetAllUsersState? projectGetAllUsersState, String? startDate, String? endDate, String? customerId, String? employeeId, String? serviceId, String? paymentType, String? userId, bool? isFetchingRecords, String? searchText, bool showFilters
+ ProjectGetAllRecordsState? projectGetAllRecordsState, ProjectGetAllCustomersState? projectGetAllCustomersState, ProjectGetAllServicesState? projectGetAllServicesState, ProjectGetAllEmployeesState? projectGetAllEmployeesState, ProjectGetFilteredRecordsState? projectGetFilteredRecordsState, ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState, ProjectGetAllUsersState? projectGetAllUsersState, ProjectGetAllProductsState? projectGetAllProductsState, ProjectGetAllPreviousPendingRecordsState? projectGetAllPreviousPendingRecordsState, String? startDate, String? endDate, String? customerId, String? employeeId, String? serviceId, String? productId, String? paymentType, String? userId, bool? isFetchingRecords, String? searchText, bool showFilters
 });
 
 
-$ProjectGetAllRecordsStateCopyWith<$Res>? get projectGetAllRecordsState;$ProjectGetAllCustomersStateCopyWith<$Res>? get projectGetAllCustomersState;$ProjectGetAllServicesStateCopyWith<$Res>? get projectGetAllServicesState;$ProjectGetAllEmployeesStateCopyWith<$Res>? get projectGetAllEmployeesState;$ProjectGetFilteredRecordsStateCopyWith<$Res>? get projectGetFilteredRecordsState;$ProjectRecordsFiltersSidesheetStateCopyWith<$Res>? get projectRecordsFiltersSidesheetState;$ProjectGetAllUsersStateCopyWith<$Res>? get projectGetAllUsersState;
+$ProjectGetAllRecordsStateCopyWith<$Res>? get projectGetAllRecordsState;$ProjectGetAllCustomersStateCopyWith<$Res>? get projectGetAllCustomersState;$ProjectGetAllServicesStateCopyWith<$Res>? get projectGetAllServicesState;$ProjectGetAllEmployeesStateCopyWith<$Res>? get projectGetAllEmployeesState;$ProjectGetFilteredRecordsStateCopyWith<$Res>? get projectGetFilteredRecordsState;$ProjectRecordsFiltersSidesheetStateCopyWith<$Res>? get projectRecordsFiltersSidesheetState;$ProjectGetAllUsersStateCopyWith<$Res>? get projectGetAllUsersState;$ProjectGetAllProductsStateCopyWith<$Res>? get projectGetAllProductsState;$ProjectGetAllPreviousPendingRecordsStateCopyWith<$Res>? get projectGetAllPreviousPendingRecordsState;
 
 }
 /// @nodoc
@@ -62,7 +62,7 @@ class _$ProjectRecordsScreenStateCopyWithImpl<$Res>
 
 /// Create a copy of ProjectRecordsScreenState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? projectGetAllRecordsState = freezed,Object? projectGetAllCustomersState = freezed,Object? projectGetAllServicesState = freezed,Object? projectGetAllEmployeesState = freezed,Object? projectGetFilteredRecordsState = freezed,Object? projectRecordsFiltersSidesheetState = freezed,Object? projectGetAllUsersState = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? customerId = freezed,Object? employeeId = freezed,Object? serviceId = freezed,Object? paymentType = freezed,Object? userId = freezed,Object? isFetchingRecords = freezed,Object? searchText = freezed,Object? showFilters = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? projectGetAllRecordsState = freezed,Object? projectGetAllCustomersState = freezed,Object? projectGetAllServicesState = freezed,Object? projectGetAllEmployeesState = freezed,Object? projectGetFilteredRecordsState = freezed,Object? projectRecordsFiltersSidesheetState = freezed,Object? projectGetAllUsersState = freezed,Object? projectGetAllProductsState = freezed,Object? projectGetAllPreviousPendingRecordsState = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? customerId = freezed,Object? employeeId = freezed,Object? serviceId = freezed,Object? productId = freezed,Object? paymentType = freezed,Object? userId = freezed,Object? isFetchingRecords = freezed,Object? searchText = freezed,Object? showFilters = null,}) {
   return _then(_self.copyWith(
 projectGetAllRecordsState: freezed == projectGetAllRecordsState ? _self.projectGetAllRecordsState : projectGetAllRecordsState // ignore: cast_nullable_to_non_nullable
 as ProjectGetAllRecordsState?,projectGetAllCustomersState: freezed == projectGetAllCustomersState ? _self.projectGetAllCustomersState : projectGetAllCustomersState // ignore: cast_nullable_to_non_nullable
@@ -71,11 +71,14 @@ as ProjectGetAllServicesState?,projectGetAllEmployeesState: freezed == projectGe
 as ProjectGetAllEmployeesState?,projectGetFilteredRecordsState: freezed == projectGetFilteredRecordsState ? _self.projectGetFilteredRecordsState : projectGetFilteredRecordsState // ignore: cast_nullable_to_non_nullable
 as ProjectGetFilteredRecordsState?,projectRecordsFiltersSidesheetState: freezed == projectRecordsFiltersSidesheetState ? _self.projectRecordsFiltersSidesheetState : projectRecordsFiltersSidesheetState // ignore: cast_nullable_to_non_nullable
 as ProjectRecordsFiltersSidesheetState?,projectGetAllUsersState: freezed == projectGetAllUsersState ? _self.projectGetAllUsersState : projectGetAllUsersState // ignore: cast_nullable_to_non_nullable
-as ProjectGetAllUsersState?,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
+as ProjectGetAllUsersState?,projectGetAllProductsState: freezed == projectGetAllProductsState ? _self.projectGetAllProductsState : projectGetAllProductsState // ignore: cast_nullable_to_non_nullable
+as ProjectGetAllProductsState?,projectGetAllPreviousPendingRecordsState: freezed == projectGetAllPreviousPendingRecordsState ? _self.projectGetAllPreviousPendingRecordsState : projectGetAllPreviousPendingRecordsState // ignore: cast_nullable_to_non_nullable
+as ProjectGetAllPreviousPendingRecordsState?,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
 as String?,endDate: freezed == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
 as String?,customerId: freezed == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
 as String?,employeeId: freezed == employeeId ? _self.employeeId : employeeId // ignore: cast_nullable_to_non_nullable
 as String?,serviceId: freezed == serviceId ? _self.serviceId : serviceId // ignore: cast_nullable_to_non_nullable
+as String?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as String?,paymentType: freezed == paymentType ? _self.paymentType : paymentType // ignore: cast_nullable_to_non_nullable
 as String?,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String?,isFetchingRecords: freezed == isFetchingRecords ? _self.isFetchingRecords : isFetchingRecords // ignore: cast_nullable_to_non_nullable
@@ -167,6 +170,30 @@ $ProjectGetAllUsersStateCopyWith<$Res>? get projectGetAllUsersState {
 
   return $ProjectGetAllUsersStateCopyWith<$Res>(_self.projectGetAllUsersState!, (value) {
     return _then(_self.copyWith(projectGetAllUsersState: value));
+  });
+}/// Create a copy of ProjectRecordsScreenState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProjectGetAllProductsStateCopyWith<$Res>? get projectGetAllProductsState {
+    if (_self.projectGetAllProductsState == null) {
+    return null;
+  }
+
+  return $ProjectGetAllProductsStateCopyWith<$Res>(_self.projectGetAllProductsState!, (value) {
+    return _then(_self.copyWith(projectGetAllProductsState: value));
+  });
+}/// Create a copy of ProjectRecordsScreenState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProjectGetAllPreviousPendingRecordsStateCopyWith<$Res>? get projectGetAllPreviousPendingRecordsState {
+    if (_self.projectGetAllPreviousPendingRecordsState == null) {
+    return null;
+  }
+
+  return $ProjectGetAllPreviousPendingRecordsStateCopyWith<$Res>(_self.projectGetAllPreviousPendingRecordsState!, (value) {
+    return _then(_self.copyWith(projectGetAllPreviousPendingRecordsState: value));
   });
 }
 }
@@ -250,10 +277,10 @@ return initial(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( ProjectGetAllRecordsState? projectGetAllRecordsState,  ProjectGetAllCustomersState? projectGetAllCustomersState,  ProjectGetAllServicesState? projectGetAllServicesState,  ProjectGetAllEmployeesState? projectGetAllEmployeesState,  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState,  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState,  ProjectGetAllUsersState? projectGetAllUsersState,  String? startDate,  String? endDate,  String? customerId,  String? employeeId,  String? serviceId,  String? paymentType,  String? userId,  bool? isFetchingRecords,  String? searchText,  bool showFilters)?  initial,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( ProjectGetAllRecordsState? projectGetAllRecordsState,  ProjectGetAllCustomersState? projectGetAllCustomersState,  ProjectGetAllServicesState? projectGetAllServicesState,  ProjectGetAllEmployeesState? projectGetAllEmployeesState,  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState,  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState,  ProjectGetAllUsersState? projectGetAllUsersState,  ProjectGetAllProductsState? projectGetAllProductsState,  ProjectGetAllPreviousPendingRecordsState? projectGetAllPreviousPendingRecordsState,  String? startDate,  String? endDate,  String? customerId,  String? employeeId,  String? serviceId,  String? productId,  String? paymentType,  String? userId,  bool? isFetchingRecords,  String? searchText,  bool showFilters)?  initial,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState,_that.projectGetAllServicesState,_that.projectGetAllEmployeesState,_that.projectGetFilteredRecordsState,_that.projectRecordsFiltersSidesheetState,_that.projectGetAllUsersState,_that.startDate,_that.endDate,_that.customerId,_that.employeeId,_that.serviceId,_that.paymentType,_that.userId,_that.isFetchingRecords,_that.searchText,_that.showFilters);case _:
+return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState,_that.projectGetAllServicesState,_that.projectGetAllEmployeesState,_that.projectGetFilteredRecordsState,_that.projectRecordsFiltersSidesheetState,_that.projectGetAllUsersState,_that.projectGetAllProductsState,_that.projectGetAllPreviousPendingRecordsState,_that.startDate,_that.endDate,_that.customerId,_that.employeeId,_that.serviceId,_that.productId,_that.paymentType,_that.userId,_that.isFetchingRecords,_that.searchText,_that.showFilters);case _:
   return orElse();
 
 }
@@ -271,10 +298,10 @@ return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( ProjectGetAllRecordsState? projectGetAllRecordsState,  ProjectGetAllCustomersState? projectGetAllCustomersState,  ProjectGetAllServicesState? projectGetAllServicesState,  ProjectGetAllEmployeesState? projectGetAllEmployeesState,  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState,  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState,  ProjectGetAllUsersState? projectGetAllUsersState,  String? startDate,  String? endDate,  String? customerId,  String? employeeId,  String? serviceId,  String? paymentType,  String? userId,  bool? isFetchingRecords,  String? searchText,  bool showFilters)  initial,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( ProjectGetAllRecordsState? projectGetAllRecordsState,  ProjectGetAllCustomersState? projectGetAllCustomersState,  ProjectGetAllServicesState? projectGetAllServicesState,  ProjectGetAllEmployeesState? projectGetAllEmployeesState,  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState,  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState,  ProjectGetAllUsersState? projectGetAllUsersState,  ProjectGetAllProductsState? projectGetAllProductsState,  ProjectGetAllPreviousPendingRecordsState? projectGetAllPreviousPendingRecordsState,  String? startDate,  String? endDate,  String? customerId,  String? employeeId,  String? serviceId,  String? productId,  String? paymentType,  String? userId,  bool? isFetchingRecords,  String? searchText,  bool showFilters)  initial,}) {final _that = this;
 switch (_that) {
 case _Initial():
-return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState,_that.projectGetAllServicesState,_that.projectGetAllEmployeesState,_that.projectGetFilteredRecordsState,_that.projectRecordsFiltersSidesheetState,_that.projectGetAllUsersState,_that.startDate,_that.endDate,_that.customerId,_that.employeeId,_that.serviceId,_that.paymentType,_that.userId,_that.isFetchingRecords,_that.searchText,_that.showFilters);case _:
+return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState,_that.projectGetAllServicesState,_that.projectGetAllEmployeesState,_that.projectGetFilteredRecordsState,_that.projectRecordsFiltersSidesheetState,_that.projectGetAllUsersState,_that.projectGetAllProductsState,_that.projectGetAllPreviousPendingRecordsState,_that.startDate,_that.endDate,_that.customerId,_that.employeeId,_that.serviceId,_that.productId,_that.paymentType,_that.userId,_that.isFetchingRecords,_that.searchText,_that.showFilters);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -291,10 +318,10 @@ return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( ProjectGetAllRecordsState? projectGetAllRecordsState,  ProjectGetAllCustomersState? projectGetAllCustomersState,  ProjectGetAllServicesState? projectGetAllServicesState,  ProjectGetAllEmployeesState? projectGetAllEmployeesState,  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState,  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState,  ProjectGetAllUsersState? projectGetAllUsersState,  String? startDate,  String? endDate,  String? customerId,  String? employeeId,  String? serviceId,  String? paymentType,  String? userId,  bool? isFetchingRecords,  String? searchText,  bool showFilters)?  initial,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( ProjectGetAllRecordsState? projectGetAllRecordsState,  ProjectGetAllCustomersState? projectGetAllCustomersState,  ProjectGetAllServicesState? projectGetAllServicesState,  ProjectGetAllEmployeesState? projectGetAllEmployeesState,  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState,  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState,  ProjectGetAllUsersState? projectGetAllUsersState,  ProjectGetAllProductsState? projectGetAllProductsState,  ProjectGetAllPreviousPendingRecordsState? projectGetAllPreviousPendingRecordsState,  String? startDate,  String? endDate,  String? customerId,  String? employeeId,  String? serviceId,  String? productId,  String? paymentType,  String? userId,  bool? isFetchingRecords,  String? searchText,  bool showFilters)?  initial,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState,_that.projectGetAllServicesState,_that.projectGetAllEmployeesState,_that.projectGetFilteredRecordsState,_that.projectRecordsFiltersSidesheetState,_that.projectGetAllUsersState,_that.startDate,_that.endDate,_that.customerId,_that.employeeId,_that.serviceId,_that.paymentType,_that.userId,_that.isFetchingRecords,_that.searchText,_that.showFilters);case _:
+return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState,_that.projectGetAllServicesState,_that.projectGetAllEmployeesState,_that.projectGetFilteredRecordsState,_that.projectRecordsFiltersSidesheetState,_that.projectGetAllUsersState,_that.projectGetAllProductsState,_that.projectGetAllPreviousPendingRecordsState,_that.startDate,_that.endDate,_that.customerId,_that.employeeId,_that.serviceId,_that.productId,_that.paymentType,_that.userId,_that.isFetchingRecords,_that.searchText,_that.showFilters);case _:
   return null;
 
 }
@@ -306,7 +333,7 @@ return initial(_that.projectGetAllRecordsState,_that.projectGetAllCustomersState
 
 
 class _Initial implements ProjectRecordsScreenState {
-  const _Initial({this.projectGetAllRecordsState, this.projectGetAllCustomersState, this.projectGetAllServicesState, this.projectGetAllEmployeesState, this.projectGetFilteredRecordsState, this.projectRecordsFiltersSidesheetState, this.projectGetAllUsersState, this.startDate, this.endDate, this.customerId, this.employeeId, this.serviceId, this.paymentType, this.userId, this.isFetchingRecords, this.searchText, this.showFilters = false});
+  const _Initial({this.projectGetAllRecordsState, this.projectGetAllCustomersState, this.projectGetAllServicesState, this.projectGetAllEmployeesState, this.projectGetFilteredRecordsState, this.projectRecordsFiltersSidesheetState, this.projectGetAllUsersState, this.projectGetAllProductsState, this.projectGetAllPreviousPendingRecordsState, this.startDate, this.endDate, this.customerId, this.employeeId, this.serviceId, this.productId, this.paymentType, this.userId, this.isFetchingRecords, this.searchText, this.showFilters = false});
   
 
 @override final  ProjectGetAllRecordsState? projectGetAllRecordsState;
@@ -316,11 +343,14 @@ class _Initial implements ProjectRecordsScreenState {
 @override final  ProjectGetFilteredRecordsState? projectGetFilteredRecordsState;
 @override final  ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState;
 @override final  ProjectGetAllUsersState? projectGetAllUsersState;
+@override final  ProjectGetAllProductsState? projectGetAllProductsState;
+@override final  ProjectGetAllPreviousPendingRecordsState? projectGetAllPreviousPendingRecordsState;
 @override final  String? startDate;
 @override final  String? endDate;
 @override final  String? customerId;
 @override final  String? employeeId;
 @override final  String? serviceId;
+@override final  String? productId;
 @override final  String? paymentType;
 @override final  String? userId;
 @override final  bool? isFetchingRecords;
@@ -337,16 +367,16 @@ _$InitialCopyWith<_Initial> get copyWith => __$InitialCopyWithImpl<_Initial>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.projectGetAllRecordsState, projectGetAllRecordsState) || other.projectGetAllRecordsState == projectGetAllRecordsState)&&(identical(other.projectGetAllCustomersState, projectGetAllCustomersState) || other.projectGetAllCustomersState == projectGetAllCustomersState)&&(identical(other.projectGetAllServicesState, projectGetAllServicesState) || other.projectGetAllServicesState == projectGetAllServicesState)&&(identical(other.projectGetAllEmployeesState, projectGetAllEmployeesState) || other.projectGetAllEmployeesState == projectGetAllEmployeesState)&&(identical(other.projectGetFilteredRecordsState, projectGetFilteredRecordsState) || other.projectGetFilteredRecordsState == projectGetFilteredRecordsState)&&(identical(other.projectRecordsFiltersSidesheetState, projectRecordsFiltersSidesheetState) || other.projectRecordsFiltersSidesheetState == projectRecordsFiltersSidesheetState)&&(identical(other.projectGetAllUsersState, projectGetAllUsersState) || other.projectGetAllUsersState == projectGetAllUsersState)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isFetchingRecords, isFetchingRecords) || other.isFetchingRecords == isFetchingRecords)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.showFilters, showFilters) || other.showFilters == showFilters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.projectGetAllRecordsState, projectGetAllRecordsState) || other.projectGetAllRecordsState == projectGetAllRecordsState)&&(identical(other.projectGetAllCustomersState, projectGetAllCustomersState) || other.projectGetAllCustomersState == projectGetAllCustomersState)&&(identical(other.projectGetAllServicesState, projectGetAllServicesState) || other.projectGetAllServicesState == projectGetAllServicesState)&&(identical(other.projectGetAllEmployeesState, projectGetAllEmployeesState) || other.projectGetAllEmployeesState == projectGetAllEmployeesState)&&(identical(other.projectGetFilteredRecordsState, projectGetFilteredRecordsState) || other.projectGetFilteredRecordsState == projectGetFilteredRecordsState)&&(identical(other.projectRecordsFiltersSidesheetState, projectRecordsFiltersSidesheetState) || other.projectRecordsFiltersSidesheetState == projectRecordsFiltersSidesheetState)&&(identical(other.projectGetAllUsersState, projectGetAllUsersState) || other.projectGetAllUsersState == projectGetAllUsersState)&&(identical(other.projectGetAllProductsState, projectGetAllProductsState) || other.projectGetAllProductsState == projectGetAllProductsState)&&(identical(other.projectGetAllPreviousPendingRecordsState, projectGetAllPreviousPendingRecordsState) || other.projectGetAllPreviousPendingRecordsState == projectGetAllPreviousPendingRecordsState)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isFetchingRecords, isFetchingRecords) || other.isFetchingRecords == isFetchingRecords)&&(identical(other.searchText, searchText) || other.searchText == searchText)&&(identical(other.showFilters, showFilters) || other.showFilters == showFilters));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,projectGetAllRecordsState,projectGetAllCustomersState,projectGetAllServicesState,projectGetAllEmployeesState,projectGetFilteredRecordsState,projectRecordsFiltersSidesheetState,projectGetAllUsersState,startDate,endDate,customerId,employeeId,serviceId,paymentType,userId,isFetchingRecords,searchText,showFilters);
+int get hashCode => Object.hashAll([runtimeType,projectGetAllRecordsState,projectGetAllCustomersState,projectGetAllServicesState,projectGetAllEmployeesState,projectGetFilteredRecordsState,projectRecordsFiltersSidesheetState,projectGetAllUsersState,projectGetAllProductsState,projectGetAllPreviousPendingRecordsState,startDate,endDate,customerId,employeeId,serviceId,productId,paymentType,userId,isFetchingRecords,searchText,showFilters]);
 
 @override
 String toString() {
-  return 'ProjectRecordsScreenState.initial(projectGetAllRecordsState: $projectGetAllRecordsState, projectGetAllCustomersState: $projectGetAllCustomersState, projectGetAllServicesState: $projectGetAllServicesState, projectGetAllEmployeesState: $projectGetAllEmployeesState, projectGetFilteredRecordsState: $projectGetFilteredRecordsState, projectRecordsFiltersSidesheetState: $projectRecordsFiltersSidesheetState, projectGetAllUsersState: $projectGetAllUsersState, startDate: $startDate, endDate: $endDate, customerId: $customerId, employeeId: $employeeId, serviceId: $serviceId, paymentType: $paymentType, userId: $userId, isFetchingRecords: $isFetchingRecords, searchText: $searchText, showFilters: $showFilters)';
+  return 'ProjectRecordsScreenState.initial(projectGetAllRecordsState: $projectGetAllRecordsState, projectGetAllCustomersState: $projectGetAllCustomersState, projectGetAllServicesState: $projectGetAllServicesState, projectGetAllEmployeesState: $projectGetAllEmployeesState, projectGetFilteredRecordsState: $projectGetFilteredRecordsState, projectRecordsFiltersSidesheetState: $projectRecordsFiltersSidesheetState, projectGetAllUsersState: $projectGetAllUsersState, projectGetAllProductsState: $projectGetAllProductsState, projectGetAllPreviousPendingRecordsState: $projectGetAllPreviousPendingRecordsState, startDate: $startDate, endDate: $endDate, customerId: $customerId, employeeId: $employeeId, serviceId: $serviceId, productId: $productId, paymentType: $paymentType, userId: $userId, isFetchingRecords: $isFetchingRecords, searchText: $searchText, showFilters: $showFilters)';
 }
 
 
@@ -357,11 +387,11 @@ abstract mixin class _$InitialCopyWith<$Res> implements $ProjectRecordsScreenSta
   factory _$InitialCopyWith(_Initial value, $Res Function(_Initial) _then) = __$InitialCopyWithImpl;
 @override @useResult
 $Res call({
- ProjectGetAllRecordsState? projectGetAllRecordsState, ProjectGetAllCustomersState? projectGetAllCustomersState, ProjectGetAllServicesState? projectGetAllServicesState, ProjectGetAllEmployeesState? projectGetAllEmployeesState, ProjectGetFilteredRecordsState? projectGetFilteredRecordsState, ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState, ProjectGetAllUsersState? projectGetAllUsersState, String? startDate, String? endDate, String? customerId, String? employeeId, String? serviceId, String? paymentType, String? userId, bool? isFetchingRecords, String? searchText, bool showFilters
+ ProjectGetAllRecordsState? projectGetAllRecordsState, ProjectGetAllCustomersState? projectGetAllCustomersState, ProjectGetAllServicesState? projectGetAllServicesState, ProjectGetAllEmployeesState? projectGetAllEmployeesState, ProjectGetFilteredRecordsState? projectGetFilteredRecordsState, ProjectRecordsFiltersSidesheetState? projectRecordsFiltersSidesheetState, ProjectGetAllUsersState? projectGetAllUsersState, ProjectGetAllProductsState? projectGetAllProductsState, ProjectGetAllPreviousPendingRecordsState? projectGetAllPreviousPendingRecordsState, String? startDate, String? endDate, String? customerId, String? employeeId, String? serviceId, String? productId, String? paymentType, String? userId, bool? isFetchingRecords, String? searchText, bool showFilters
 });
 
 
-@override $ProjectGetAllRecordsStateCopyWith<$Res>? get projectGetAllRecordsState;@override $ProjectGetAllCustomersStateCopyWith<$Res>? get projectGetAllCustomersState;@override $ProjectGetAllServicesStateCopyWith<$Res>? get projectGetAllServicesState;@override $ProjectGetAllEmployeesStateCopyWith<$Res>? get projectGetAllEmployeesState;@override $ProjectGetFilteredRecordsStateCopyWith<$Res>? get projectGetFilteredRecordsState;@override $ProjectRecordsFiltersSidesheetStateCopyWith<$Res>? get projectRecordsFiltersSidesheetState;@override $ProjectGetAllUsersStateCopyWith<$Res>? get projectGetAllUsersState;
+@override $ProjectGetAllRecordsStateCopyWith<$Res>? get projectGetAllRecordsState;@override $ProjectGetAllCustomersStateCopyWith<$Res>? get projectGetAllCustomersState;@override $ProjectGetAllServicesStateCopyWith<$Res>? get projectGetAllServicesState;@override $ProjectGetAllEmployeesStateCopyWith<$Res>? get projectGetAllEmployeesState;@override $ProjectGetFilteredRecordsStateCopyWith<$Res>? get projectGetFilteredRecordsState;@override $ProjectRecordsFiltersSidesheetStateCopyWith<$Res>? get projectRecordsFiltersSidesheetState;@override $ProjectGetAllUsersStateCopyWith<$Res>? get projectGetAllUsersState;@override $ProjectGetAllProductsStateCopyWith<$Res>? get projectGetAllProductsState;@override $ProjectGetAllPreviousPendingRecordsStateCopyWith<$Res>? get projectGetAllPreviousPendingRecordsState;
 
 }
 /// @nodoc
@@ -374,7 +404,7 @@ class __$InitialCopyWithImpl<$Res>
 
 /// Create a copy of ProjectRecordsScreenState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? projectGetAllRecordsState = freezed,Object? projectGetAllCustomersState = freezed,Object? projectGetAllServicesState = freezed,Object? projectGetAllEmployeesState = freezed,Object? projectGetFilteredRecordsState = freezed,Object? projectRecordsFiltersSidesheetState = freezed,Object? projectGetAllUsersState = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? customerId = freezed,Object? employeeId = freezed,Object? serviceId = freezed,Object? paymentType = freezed,Object? userId = freezed,Object? isFetchingRecords = freezed,Object? searchText = freezed,Object? showFilters = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? projectGetAllRecordsState = freezed,Object? projectGetAllCustomersState = freezed,Object? projectGetAllServicesState = freezed,Object? projectGetAllEmployeesState = freezed,Object? projectGetFilteredRecordsState = freezed,Object? projectRecordsFiltersSidesheetState = freezed,Object? projectGetAllUsersState = freezed,Object? projectGetAllProductsState = freezed,Object? projectGetAllPreviousPendingRecordsState = freezed,Object? startDate = freezed,Object? endDate = freezed,Object? customerId = freezed,Object? employeeId = freezed,Object? serviceId = freezed,Object? productId = freezed,Object? paymentType = freezed,Object? userId = freezed,Object? isFetchingRecords = freezed,Object? searchText = freezed,Object? showFilters = null,}) {
   return _then(_Initial(
 projectGetAllRecordsState: freezed == projectGetAllRecordsState ? _self.projectGetAllRecordsState : projectGetAllRecordsState // ignore: cast_nullable_to_non_nullable
 as ProjectGetAllRecordsState?,projectGetAllCustomersState: freezed == projectGetAllCustomersState ? _self.projectGetAllCustomersState : projectGetAllCustomersState // ignore: cast_nullable_to_non_nullable
@@ -383,11 +413,14 @@ as ProjectGetAllServicesState?,projectGetAllEmployeesState: freezed == projectGe
 as ProjectGetAllEmployeesState?,projectGetFilteredRecordsState: freezed == projectGetFilteredRecordsState ? _self.projectGetFilteredRecordsState : projectGetFilteredRecordsState // ignore: cast_nullable_to_non_nullable
 as ProjectGetFilteredRecordsState?,projectRecordsFiltersSidesheetState: freezed == projectRecordsFiltersSidesheetState ? _self.projectRecordsFiltersSidesheetState : projectRecordsFiltersSidesheetState // ignore: cast_nullable_to_non_nullable
 as ProjectRecordsFiltersSidesheetState?,projectGetAllUsersState: freezed == projectGetAllUsersState ? _self.projectGetAllUsersState : projectGetAllUsersState // ignore: cast_nullable_to_non_nullable
-as ProjectGetAllUsersState?,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
+as ProjectGetAllUsersState?,projectGetAllProductsState: freezed == projectGetAllProductsState ? _self.projectGetAllProductsState : projectGetAllProductsState // ignore: cast_nullable_to_non_nullable
+as ProjectGetAllProductsState?,projectGetAllPreviousPendingRecordsState: freezed == projectGetAllPreviousPendingRecordsState ? _self.projectGetAllPreviousPendingRecordsState : projectGetAllPreviousPendingRecordsState // ignore: cast_nullable_to_non_nullable
+as ProjectGetAllPreviousPendingRecordsState?,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
 as String?,endDate: freezed == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
 as String?,customerId: freezed == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
 as String?,employeeId: freezed == employeeId ? _self.employeeId : employeeId // ignore: cast_nullable_to_non_nullable
 as String?,serviceId: freezed == serviceId ? _self.serviceId : serviceId // ignore: cast_nullable_to_non_nullable
+as String?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as String?,paymentType: freezed == paymentType ? _self.paymentType : paymentType // ignore: cast_nullable_to_non_nullable
 as String?,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String?,isFetchingRecords: freezed == isFetchingRecords ? _self.isFetchingRecords : isFetchingRecords // ignore: cast_nullable_to_non_nullable
@@ -480,6 +513,30 @@ $ProjectGetAllUsersStateCopyWith<$Res>? get projectGetAllUsersState {
 
   return $ProjectGetAllUsersStateCopyWith<$Res>(_self.projectGetAllUsersState!, (value) {
     return _then(_self.copyWith(projectGetAllUsersState: value));
+  });
+}/// Create a copy of ProjectRecordsScreenState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProjectGetAllProductsStateCopyWith<$Res>? get projectGetAllProductsState {
+    if (_self.projectGetAllProductsState == null) {
+    return null;
+  }
+
+  return $ProjectGetAllProductsStateCopyWith<$Res>(_self.projectGetAllProductsState!, (value) {
+    return _then(_self.copyWith(projectGetAllProductsState: value));
+  });
+}/// Create a copy of ProjectRecordsScreenState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProjectGetAllPreviousPendingRecordsStateCopyWith<$Res>? get projectGetAllPreviousPendingRecordsState {
+    if (_self.projectGetAllPreviousPendingRecordsState == null) {
+    return null;
+  }
+
+  return $ProjectGetAllPreviousPendingRecordsStateCopyWith<$Res>(_self.projectGetAllPreviousPendingRecordsState!, (value) {
+    return _then(_self.copyWith(projectGetAllPreviousPendingRecordsState: value));
   });
 }
 }

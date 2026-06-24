@@ -10,3 +10,4 @@ abstract class ProjectCreateServicePopupContentState
     @Default(BooleanStatus.initial) BooleanStatus createServiceStatus,
   }) = _Initial;
 }
+

@@ -56,10 +56,19 @@ class ProjectCustomersDropdown
                 width: dropdownWidth,
                 showLabelText: true,
                 showSearchBox: true,
+                filterFn: (customer, filter) {
+                  final text = filter.toLowerCase();
+                  final nameMatch =
+                      customer.name?.toLowerCase().contains(text) ?? false;
+                  final contactMatch =
+                      customer.contact != null &&
+                          customer.contact!.toLowerCase().contains(text);
+                  return nameMatch || contactMatch;
+                },
                 onChanged: (customer){
                   getCubit(context).emitState(state.copyWith(customerId: customer?.id));
                 },
-                itemAsString: (Customers? customer) => customer?.name ?? '',
+                itemAsString: (Customers? customer) => "${customer?.name ?? ""}\n${customer?.contact ?? ""}",
               )
           );
         },

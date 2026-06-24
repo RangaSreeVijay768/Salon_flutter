@@ -7,11 +7,14 @@ class UpdateCustomerRequest {
   String? id;
   String? name;
   String? contact;
+  DateTime? birthDate;
+  DateTime? anniversaryDate;
+
 
   factory UpdateCustomerRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateCustomerRequestFromJson(json);
 
   Map<String, dynamic> toJson() => _$UpdateCustomerRequestToJson(this);
 
-  UpdateCustomerRequest({this.id, this.name, this.contact});
+  UpdateCustomerRequest({this.id, this.name, this.contact, this.birthDate, this.anniversaryDate});
 }
